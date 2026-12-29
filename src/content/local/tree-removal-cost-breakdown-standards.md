@@ -7,7 +7,7 @@ description: "Understand what drives professional tree removal scope in Los Ange
 
 <p>Homeowners across the San Fernando Valley and Los Angeles County quickly discover that professional tree removal cannot be quoted accurately from a single phone guess. Removing a 25-foot dead fruit tree in an open front lawn requires completely different crew hours, rigging hardware, and truck capacity than dismantling a 70-foot Canary Island pine leaning over a backyard swimming pool and garage.</p>
 
-<p>Understanding the technical variables and safety standards behind a written arborist proposal helps you compare bids apples-to-apples and avoid uninsured cut-rate crews. If you need a site-specific evaluation, our team provides free on-site estimates from our <a href="/tree-service-in-canoga-park/">Canoga Park main dispatch yard</a> and across our regional service areas.</p>
+<p>Understanding the technical variables and safety standards behind a written arborist proposal helps you compare bids apples-to-apples and avoid uninsured cut-rate crews. If you need a site-specific evaluation, our team provides free on-site estimates from our <a href="/">Canoga Park main dispatch yard</a> and across our regional service areas.</p>
 
 <h2>1. Tree Height, Trunk Diameter (DBH), and Wood Density</h2>
 <p>Arborists evaluate tree mass using both total vertical height and Diameter at Breast Height (DBH), measured 4.5 feet above ground level. As trunk diameter doubles, total wood weight quadruples. Dense hardwoods such as Coast Live Oak, Chinese Elm, and Blue Gum Eucalyptus generate heavier rigging loads and greater green-waste tonnage than softwood ornamental trees.</p>

@@ -30,7 +30,7 @@ const cityBusinessId = city.hasDedicatedGbp
 
 const schemaNodes: Record<string, unknown>[] = [];
 
-if (city.hasDedicatedGbp && city.key !== 'canoga-park') {
+if (city.hasDedicatedGbp) {
   const dedicatedGbpNode: Record<string, unknown> = {
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
     '@id': cityBusinessId,

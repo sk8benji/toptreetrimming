@@ -1,4 +1,4 @@
-// Single source of truth for all 12 City Hubs and 32 City+Service pages.
+// Single source of truth for 11 City Hubs. Canoga Park is the home/NAP location (no city page, 301 to /).
 // HARD RULES (PROMPT-ANTIGRAVITY.md & agent-city-page.md):
 // - Keep 1:1 URL slugs: /tree-service-in-{slug}/ and /tree-service-in-{slug}/{service}-in-{slug}/
 // - Only 8 cities have service subpages: northridge, north-hills, sylmar, sherman-oaks,
@@ -64,103 +64,6 @@ export interface CityData {
 
 export const CITIES_LIST: CityData[] = [
   {
-    key: 'canoga-park',
-    hubSlug: 'tree-service-in-canoga-park',
-    cityName: 'Canoga Park',
-    county: 'Los Angeles County',
-    regionLabel: 'West San Fernando Valley (Main Dispatch Base)',
-    hasServiceSubpages: false,
-    hasDedicatedGbp: true,
-    hasVerifiedStreetAddress: true,
-    streetAddress: '21125 Saticoy St',
-    postalCode: '91304',
-    phone: '(818) 390-9264',
-    googleCid: '17339836740351657199',
-    hasMapUrl: 'https://www.google.com/maps?cid=17339836740351657199',
-    mapEmbedQueryUrl:
-      'https://maps.google.com/maps?q=21125%20Saticoy%20St%2C%20Canoga%20Park%2C%20CA%2091304&t=&z=13&ie=UTF8&iwloc=&output=embed',
-    metaTitle: 'Tree Service in Canoga Park, CA | Top Tree Trimming',
-    metaDescription:
-      'ISA Certified tree service in Canoga Park, CA from our Saticoy St yard. Tree trimming, pruning, removal, stump grinding & 24/7 response. Call (818) 390-9264.',
-    h1: 'Tree Service in Canoga Park, CA | Top Tree Trimming',
-    zipCodes: ['91303', '91304', '91305', '91309'],
-    neighborhoods: [
-      'Saticoy & De Soto Corridor',
-      'Historic Downtown Sherman Way',
-      'Canoga Park North (91304)',
-      'Lanark Park Residential Grid',
-      'Topanga Canyon Blvd Border',
-    ],
-    landmarks: [
-      'Lanark Recreation Center',
-      'Sherman Way Antique Row',
-      'LA River Headwaters Greenway',
-      'Canoga Park Senior High District',
-    ],
-    corridorsAndRoutes:
-      'Direct immediate dispatch from 21125 Saticoy St along De Soto Ave, Canoga Ave, Topanga Canyon Blvd (CA-27), Sherman Way, and Roscoe Blvd',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/Canoga_Park,_Los_Angeles',
-    wikidataUrl: 'https://www.wikidata.org/wiki/Q2936455',
-    dominantTreeSpecies: [
-      'Chinese Elm & Siberian Elm',
-      'Mexican & California Fan Palms',
-      'Southern Magnolia & Camphor',
-      'Aleppo Pine & Ash',
-      'Backyard Citrus & Avocado',
-    ],
-    propertyTypes:
-      '1950s single-family ranch lots in 91304, multi-family courtyard apartments near Sherman Way, backyard ADU conversions, and light-industrial commercial yards along De Soto Ave and Canoga Ave.',
-    directLocalSummary:
-      'Operating directly from our main yard at 21125 Saticoy St, Top Tree Trimming delivers ISA-guided tree trimming, structural pruning, hazardous tree removal, palm skinning, and stump grinding across Canoga Park. Arrival windows depend on crew schedule, traffic, and storm urgency. Call (818) 390-9264 for a free on-site inspection.',
-    localClimateAndTreeFactors:
-      'West Valley summer highs routinely reach triple digits in Canoga Park, drying heavy clay-loam soils and stressing mature ash, elm, and pine canopies. When autumn Santa Ana winds sweep down from the Santa Susana Pass along Topanga Canyon Blvd, drought-weakened limbs and unskinned fan palm skirts become severe drop and ember hazards.',
-    localProblemsAndFieldWork:
-      'Across 91303 and 91304, our arborists frequently inspect overextended Chinese elm canopies rubbing single-story shingle roofs, shallow ficus and ash surface roots lifting side-yard walkways, and 50-foot Mexican fan palms dropping heavy seed pods into apartment courtyards and pools. Every diagnosis is confirmed on site prior to work.',
-    ordinanceAndPermitContext:
-      'Canoga Park lies within the City of Los Angeles, where the Protected Native Tree and Shrub Ordinance regulates pruning or removal of native Coast Live Oak, Valley Oak, California Sycamore, and Southern California Black Walnut, and Urban Forestry oversees city parkway street trees.',
-    nearbyCityKeys: ['woodland-hills', 'northridge', 'porter-ranch', 'north-hills'],
-    faqs: [
-      {
-        q: 'How quickly can Top Tree Trimming inspect a property in Canoga Park?',
-        a: 'Because our main dispatch facility sits at 21125 Saticoy St in 91304, we schedule routine free estimates promptly across Canoga Park. Exact arrival depends on active rigging jobs, traffic, and emergency storm calls. Call (818) 390-9264 to book.',
-      },
-      {
-        q: 'Do I need a City of Los Angeles permit to remove a tree in Canoga Park?',
-        a: 'Most non-native backyard shade, fruit, and palm trees on private residential lots do not require a removal permit. Protected native oaks, sycamores, black walnuts, and city parkway strip trees require Urban Forestry approval before cutting.',
-      },
-      {
-        q: 'Which Canoga Park ZIP codes and property types do you cover?',
-        a: 'We serve single-family homes, apartment complexes, HOAs, retail plazas, and industrial facilities across 91303 and 91304 (plus PO Box zones 91305 and 91309), including 24/7 emergency fallen-limb clearance.',
-      },
-      {
-        q: 'Can your stump grinder fit through a standard Canoga Park backyard gate?',
-        a: 'Yes. Our self-propelled hydraulic stump grinder passes cleanly through standard 36-inch side gates common on mid-century Canoga Park ranch homes, grinding stumps 6 to 12 inches below lawn grade.',
-      },
-    ],
-    serviceLocalContext: {
-      'tree-trimming': {
-        localProblem: 'Overgrown elms, ashes, and magnolias scraping 1950s ranch rooflines and shading rooftop solar along Saticoy St and Sherman Way.',
-        localDiagnostic: 'Evaluating branch collar health, roof separation distance, and wind-sail density ahead of West Valley Santa Ana gusts.',
-        localExecutionNote: 'Direct dispatch from 21125 Saticoy St with bucket lift and spikeless rope crews for clean canopy reduction.',
-      },
-      'tree-pruning': {
-        localProblem: 'Heat-stressed interior deadwood and co-dominant bark inclusions inside mature shade and fruit trees in 91303 and 91304.',
-        localDiagnostic: 'Checking scaffold unions, borer exit holes, and dormant timing before selective ANSI Z133.1 pruning.',
-        localExecutionNote: 'Sanitized collar cuts that preserve protective shade in triple-digit West Valley summers.',
-      },
-      'tree-removal': {
-        localProblem: 'Dead pines, storm-split elms, and invasive backyard trunks threatening block walls, ADU pads, and utility drops.',
-        localDiagnostic: 'Assessing root-plate stability, rigging drop zones, and LA native tree protection rules during an on-site visit.',
-        localExecutionNote: 'Piece-by-piece rope-lowered dismantling in fenced residential yards and commercial lots.',
-      },
-      'stump-grinding-and-removal': {
-        localProblem: 'Sprouting elm and ficus stumps harboring termites or blocking ADU and patio upgrades across Canoga Park.',
-        localDiagnostic: 'Measuring root-flare spread, 36-inch gate clearance, and 811 utility markings before grinding.',
-        localExecutionNote: 'Carbide-wheel below-grade grinding and surface root chasing with full chip cleanup.',
-      },
-    },
-  },
-  {
     key: 'northridge',
     hubSlug: 'tree-service-in-northridge',
     cityName: 'Northridge',
@@ -213,7 +116,7 @@ export const CITIES_LIST: CityData[] = [
       'In 91324 and 91325, our crew regularly addresses invasive liquidambar and ficus surface roots buckling front walkways, bark-beetle dieback in older pines, overextended oak and ash limbs hanging over backyard swimming pools, and tall palms requiring annual skinning near CSUN multi-family buildings.',
     ordinanceAndPermitContext:
       'As part of the City of Los Angeles, Northridge properties must comply with LA Protected Native Tree rules for Coast Live Oak, Valley Oak, California Sycamore, and Black Walnut, while street parkway trees along city curbs fall under Bureau of Street Services jurisdiction.',
-    nearbyCityKeys: ['porter-ranch', 'granada-hills', 'north-hills', 'canoga-park'],
+    nearbyCityKeys: ['porter-ranch', 'granada-hills', 'north-hills', 'woodland-hills'],
     faqs: [
       {
         q: 'How fast can your crew reach Northridge for tree work or storm damage?',
@@ -595,7 +498,7 @@ export const CITIES_LIST: CityData[] = [
       'In Walnut Acres and Carlton Terrace, our arborists regularly evaluate massive spreading shade canopies over ranch roofs and pool decks, heat-stressed pine and ash dieback, heritage walnut and oak deadwood, and storm-damaged limbs along hillside drives in 91364.',
     ordinanceAndPermitContext:
       'Woodland Hills takes its very name from its historic canopy, including high numbers of Southern California Black Walnut, Coast Live Oak, Valley Oak, and California Sycamore protected by the City of Los Angeles Protected Native Tree Ordinance, alongside LAFD brush clearance rules south of Ventura Blvd.',
-    nearbyCityKeys: ['canoga-park', 'sherman-oaks', 'northridge', 'porter-ranch'],
+    nearbyCityKeys: ['sherman-oaks', 'northridge', 'porter-ranch'],
     faqs: [
       {
         q: 'Are Black Walnut and Oak trees protected in Woodland Hills?',
@@ -882,7 +785,7 @@ export const CITIES_LIST: CityData[] = [
       'Across 91326, our Porter Ranch arborists routinely coordinate gated-community vendor access to thin wind-stressed pines along canyon view lots, raise canopies to meet LAFD brush-clearance standards near Sesnon Blvd, shape ornamental olive and courtyard trees without staining travertine pool decks, and remove storm-leaning trunks.',
     ordinanceAndPermitContext:
       'Porter Ranch properties sit largely within the City of Los Angeles Very High Fire Hazard Severity Zone, requiring strict defensible-space canopy clearance, alongside HOA architectural landscape rules and LA Protected Native Tree regulations for canyon oaks and sycamores.',
-    nearbyCityKeys: ['granada-hills', 'northridge', 'canoga-park', 'sylmar'],
+    nearbyCityKeys: ['granada-hills', 'northridge', 'sylmar', 'north-hills'],
     faqs: [
       {
         q: 'How do I contact your Porter Ranch tree care team directly?',

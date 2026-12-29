@@ -48,7 +48,7 @@ const others = PILLARS.filter((p) => p.slug !== pillar.slug);
   <section class="section"><div class="container prose-grid"><div class="prose-col">
     {pillar.sections.map(([h, body]) => (<><h2>{h}</h2><p>{body}</p></>))}
     <h2>{pillar.name} Across Our Service Area</h2>
-    <p>Based at {BUSINESS_CONFIG.fullAddress}, we serve twelve communities across the San Fernando Valley and Los Angeles County. Pick your city for local details, or call <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`}>{BUSINESS_CONFIG.phone}</a> for a free written estimate.</p>
+    <p>Based at {BUSINESS_CONFIG.fullAddress}, we serve Canoga Park and eleven nearby communities across the San Fernando Valley and Los Angeles County. Pick your city for local details, or call <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`}>{BUSINESS_CONFIG.phone}</a> for a free written estimate.</p>
     <div class="cities-chips-grid">
       {CITIES_LIST.map((c) => (<a href={`/${c.hubSlug}/`} class="city-chip"><span class="city-chip-dot"></span>{c.cityName}</a>))}
     </div>
