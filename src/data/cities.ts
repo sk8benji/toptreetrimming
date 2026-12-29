@@ -547,7 +547,7 @@ export const CITIES_LIST: CityData[] = [
     county: 'Los Angeles County',
     regionLabel: 'East San Fernando Valley & Verdugo Foothills',
     hasServiceSubpages: true,
-    hasDedicatedGbp: true,
+    hasDedicatedGbp: false,
     hasVerifiedStreetAddress: false,
     // GBP phone is (818) 390-9264. Web tracking (747) 285-7693 intentionally omitted until approved by Abraham.
     phone: '(818) 390-9264',
@@ -1024,17 +1024,17 @@ export const CITIES_LIST: CityData[] = [
     county: 'Los Angeles County',
     regionLabel: 'East San Gabriel Valley & San Gabriel Foothills',
     hasServiceSubpages: false,
-    hasDedicatedGbp: true,
+    hasDedicatedGbp: false,
     hasVerifiedStreetAddress: false,
-    // TODO before cutover: Confirm Voice Wizard number (909) 551-2875 with Abraham per PROMPT-ANTIGRAVITY.md.
-    phone: '(909) 551-2875',
+    // Sin ficha propia confirmada (2026-12-29): usa teléfono matriz Canoga Park.
+    phone: '(818) 390-9264',
     hasMapUrl: 'https://www.google.com/maps/search/?api=1&query=San+Dimas,+CA',
     mapEmbedQueryUrl:
       'https://maps.google.com/maps?q=San%20Dimas%2C%20CA&t=&z=13&ie=UTF8&iwloc=&output=embed',
     napNote: 'Mobile service-area arborist crews serving San Dimas residential, equestrian, and commercial properties by appointment.',
     metaTitle: 'Tree Service in San Dimas, CA | Top Tree Trimming',
     metaDescription:
-      'professional tree service in San Dimas, CA (91773). Tree trimming, oak-aware pruning, safe removal & stump grinding. Free estimate: (909) 551-2875.',
+      'professional tree service in San Dimas, CA (91773). Tree trimming, oak-aware pruning, safe removal & stump grinding. Free estimate: (818) 390-9264.',
     h1: 'Tree Service in San Dimas, CA | Top Tree Trimming',
     zipCodes: ['91773'],
     neighborhoods: [
@@ -1064,7 +1064,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Hillside custom homes and HOA communities in Via Verde, equestrian and wooded canyon properties near San Dimas Canyon Rd, suburban ranch homes along Bonita Ave and Gladstone St, and business parks along Arrow Hwy.',
     directLocalSummary:
-      'Top Tree Trimming serves San Dimas (91773) with professional tree trimming, structural deadwood pruning, hazardous hillside tree removal, palm skinning, and stump grinding. Dispatched along the I-210 and CA-57 corridor, arrival windows depend on schedule and traffic. Call (909) 551-2875 for a free on-site inspection.',
+      'Top Tree Trimming serves San Dimas (91773) with professional tree trimming, structural deadwood pruning, hazardous hillside tree removal, palm skinning, and stump grinding. Dispatched along the I-210 and CA-57 corridor, arrival windows depend on schedule and traffic. Call (818) 390-9264 for a free on-site inspection.',
     localClimateAndTreeFactors:
       'Bordered by the San Gabriel Mountains to the north and Bonelli Regional Park hills to the south, San Dimas experiences hot foothill summers and brisk canyon wind gusts down San Dimas Canyon. Mature pines, eucalyptus, peppers, and native oaks on sloped Via Verde and northern foothill lots demand fire-safe deadwood removal and balanced crown weight.',
     localProblemsAndFieldWork:
@@ -1079,7 +1079,7 @@ export const CITIES_LIST: CityData[] = [
       },
       {
         q: 'How do I book an arborist inspection in San Dimas 91773?',
-        a: 'Call (909) 551-2875 or fill out our free estimate request form with your San Dimas neighborhood (such as Via Verde, Downtown Bonita Ave, or San Dimas Canyon) to confirm an inspection appointment.',
+        a: 'Call (818) 390-9264 or fill out our free estimate request form with your San Dimas neighborhood (such as Via Verde, Downtown Bonita Ave, or San Dimas Canyon) to confirm an inspection appointment.',
       },
       {
         q: 'Can you handle sloped Via Verde and San Dimas Canyon lots?',

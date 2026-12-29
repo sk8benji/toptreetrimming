@@ -1,6 +1,18 @@
 ---
-import { BUSINESS_CONFIG } from '../data/business';
+import { BUSINESS_CONFIG, formatPhoneToTel } from '../data/business';
 import { CITIES_LIST } from '../data/cities';
+
+interface Props {
+  phone?: string;
+  address?: string;
+  locationLabel?: string;
+}
+
+const {
+  phone = BUSINESS_CONFIG.phone,
+  address = BUSINESS_CONFIG.fullAddress,
+  locationLabel = 'Main Yard (Canoga Park)',
+} = Astro.props;
 ---
 
 <footer class="site-footer">
@@ -22,12 +34,12 @@ import { CITIES_LIST } from '../data/cities';
       </p>
       <div class="footer-nap-list">
         <div>
-          <strong class="nap-label">Main Yard (Canoga Park):</strong><br />
-          <span>{BUSINESS_CONFIG.fullAddress}</span>
+          <strong class="nap-label">{locationLabel}:</strong><br />
+          <span>{address}</span>
         </div>
         <div>
           <strong class="nap-label">Dispatch &amp; Estimates:</strong><br />
-          <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="footer-phone-highlight">{BUSINESS_CONFIG.phone}</a>
+          <a href={`tel:${formatPhoneToTel(phone)}`} class="footer-phone-highlight">{phone}</a>
         </div>
       </div>
     </div>

@@ -12,6 +12,9 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   displayPhone?: string;
+  phone?: string;
+  address?: string;
+  locationLabel?: string;
   schemaGraph?: Record<string, unknown>[];
 }
 
@@ -21,9 +24,13 @@ const {
   canonicalPath,
   ogImage = '/images/hero-tree-service.webp',
   noindex = false,
-  displayPhone = BUSINESS_CONFIG.phone,
+  phone,
+  displayPhone: displayPhoneProp,
+  address,
+  locationLabel,
   schemaGraph,
 } = Astro.props;
+const displayPhone = displayPhoneProp ?? phone ?? BUSINESS_CONFIG.phone;
 
 const siteOrigin = Astro.site ?? new URL(BUSINESS_CONFIG.siteUrl);
 const rawPath = canonicalPath ?? Astro.url.pathname;
@@ -215,13 +222,13 @@ const { gtmId, ga4Id, metaPixelId, turnstileSiteKey } = BUSINESS_CONFIG.tracking
       </div>
     </div>
 
-    <Header currentPath={normalizedPath} displayPhone={displayPhone} />
+    <Header currentPath={normalizedPath} displayPhone={displayPhone} phone={displayPhone} />
 
     <main id="main-content">
       <slot />
     </main>
 
-    <Footer />
+    <Footer phone={displayPhone} address={address} locationLabel={locationLabel} />
 
     <!-- Fixed Mobile Call Bar -->
     <div class="mobile-fixed-call-bar" aria-label="Call for a free tree estimate">

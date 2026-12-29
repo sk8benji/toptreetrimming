@@ -6,12 +6,15 @@ import { CITIES_LIST } from '../data/cities';
 interface Props {
   currentPath?: string;
   displayPhone?: string;
+  phone?: string;
 }
 
 const {
   currentPath = '/',
-  displayPhone = BUSINESS_CONFIG.phone,
+  phone,
+  displayPhone: displayPhoneProp,
 } = Astro.props;
+const displayPhone = displayPhoneProp ?? phone ?? BUSINESS_CONFIG.phone;
 
 const telHref = `tel:${formatPhoneToTel(displayPhone)}`;
 const isAreaActive = currentPath.startsWith('/tree-service-in-');

@@ -13,7 +13,18 @@ interface Props {
 
 const { city } = Astro.props;
 const canonicalUrl = `${BUSINESS_CONFIG.siteUrl}/${city.hubSlug}/`;
-const telHref = `tel:${formatPhoneToTel(city.phone)}`;
+// 5 ciudades con ficha propia (orden Abraham 2026-12-29): NAP local en header/CTA/footer/schema.
+// Las otras 6 usan matriz Canoga Park por defecto, sin dirección local inventada.
+const BRANCH_KEYS = ['sylmar', 'porter-ranch', 'sherman-oaks', 'pasadena', 'baldwin-park'];
+const isBranch = BRANCH_KEYS.includes(city.key);
+const displayPhone = isBranch ? city.phone : BUSINESS_CONFIG.phone;
+const telHref = `tel:${formatPhoneToTel(displayPhone)}`;
+const footerLocationLabel = isBranch ? `${city.cityName} Location` : 'Main Yard (Canoga Park)';
+const footerAddress = isBranch
+  ? city.hasVerifiedStreetAddress && city.streetAddress && city.postalCode
+    ? `${city.streetAddress}, ${city.cityName}, CA ${city.postalCode}`
+    : `Serving ${city.cityName}, CA by appointment`
+  : BUSINESS_CONFIG.fullAddress;
 const cityAddressDisplay =
   city.hasVerifiedStreetAddress && city.streetAddress && city.postalCode
     ? `${city.streetAddress}, ${city.cityName}, CA ${city.postalCode}`
@@ -24,21 +35,22 @@ const nearbyCities = city.nearbyCityKeys
   .filter((c): c is CityData => Boolean(c));
 
 // Build Schema @graph nodes for this City Hub
-const cityBusinessId = city.hasDedicatedGbp
+const cityBusinessId = isBranch
   ? `${canonicalUrl}#localbusiness`
   : BUSINESS_CONFIG.canonicalId;
 
 const schemaNodes: Record<string, unknown>[] = [];
 
-if (city.hasDedicatedGbp) {
+if (isBranch) {
   const dedicatedGbpNode: Record<string, unknown> = {
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
     '@id': cityBusinessId,
     name: `${BUSINESS_CONFIG.name} — ${city.cityName}`,
     url: canonicalUrl,
-    telephone: formatPhoneToE164(city.phone),
+    telephone: formatPhoneToE164(displayPhone),
     hasMap: city.hasMapUrl,
     parentOrganization: { '@id': BUSINESS_CONFIG.canonicalId },
+    branchOf: { '@id': BUSINESS_CONFIG.canonicalId },
     areaServed: {
       '@type': 'City',
       name: `${city.cityName}, California`,
@@ -115,7 +127,10 @@ schemaNodes.push(
   title={city.metaTitle}
   description={city.metaDescription}
   canonicalPath={`/${city.hubSlug}/`}
-  displayPhone={city.phone}
+  displayPhone={displayPhone}
+  phone={displayPhone}
+  address={footerAddress}
+  locationLabel={footerLocationLabel}
   schemaGraph={schemaNodes}
 >
   <!-- 1. Hero Section with Integrated Estimate Form -->
@@ -144,7 +159,7 @@ schemaNodes.push(
 
         <div class="hero-cta-row">
           <a href={telHref} class="btn-accent-lime">
-            Call {city.phone}
+            Call {displayPhone}
           </a>
           <a href="#city-services" class="btn-secondary-white">
             Explore {city.cityName} Tree Services
@@ -163,7 +178,7 @@ schemaNodes.push(
           title={`Free Estimate in ${city.cityName}`}
           subtitle={`Serving ZIP codes ${city.zipCodes.join(', ')}`}
           defaultCity={city.cityName}
-          fallbackPhone={city.phone}
+          fallbackPhone={displayPhone}
         />
       </div>
     </div>
@@ -244,7 +259,7 @@ schemaNodes.push(
             <h3>{extra.name} in {city.cityName}</h3>
             <p style="font-size: 0.92rem; color: #475569; margin-bottom: 0.75rem;">{extra.shortDescription}</p>
             <a href={extra.name.startsWith('Palm') ? '/palm-tree-trimming/' : telHref} style="color: var(--color-primary); font-weight: 700; font-size: 0.9rem;">
-              {extra.name.startsWith('Palm') ? 'Palm Tree Trimming Services' : `Schedule in ${city.cityName}: ${city.phone}`} &rarr;
+              {extra.name.startsWith('Palm') ? 'Palm Tree Trimming Services' : `Schedule in ${city.cityName}: ${displayPhone}`} &rarr;
             </a>
           </div>
         ))}
@@ -319,7 +334,7 @@ schemaNodes.push(
           <div class="step-number-circle">1</div>
           <h3 class="step-title">Call or Request Online</h3>
           <p class="step-text">
-            Reach us at {city.phone} or submit your {city.cityName} ZIP code and tree concern through our estimate form.
+            Reach us at {displayPhone} or submit your {city.cityName} ZIP code and tree concern through our estimate form.
           </p>
         </div>
         <div class="step-card-item">
@@ -362,7 +377,7 @@ schemaNodes.push(
   <!-- 7. Local Dispatch & Click-to-Load Map Facade -->
   <MapFacade
     heading={`Serving the ${city.cityName}, CA Community`}
-    phone={city.phone}
+    phone={displayPhone}
     addressDisplay={cityAddressDisplay}
     serviceAreaNote={city.napNote || `${city.corridorsAndRoutes} (Base yard: ${BUSINESS_CONFIG.fullAddress}).`}
     hasMapUrl={city.hasMapUrl}
@@ -412,11 +427,11 @@ schemaNodes.push(
     <div class="container cta-banner-box">
       <h2>Need Tree Service in {city.cityName}, CA?</h2>
       <p>
-        Call {city.phone} to confirm crew availability for your ZIP code ({city.zipCodes.join(', ')}) or schedule a free written on-site inspection.
+        Call {displayPhone} to confirm crew availability for your ZIP code ({city.zipCodes.join(', ')}) or schedule a free written on-site inspection.
       </p>
       <div class="cta-banner-buttons">
         <a href="#estimate" class="btn-accent-lime">Request Free Estimate</a>
-        <a href={telHref} class="btn-secondary-white">Call {city.phone}</a>
+        <a href={telHref} class="btn-secondary-white">Call {displayPhone}</a>
       </div>
     </div>
   </section>
