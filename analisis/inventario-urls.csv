@@ -1,0 +1,54 @@
+url,title_actual_o_patron,tipo,silo,accion_migracion
+/,Tree service Near me | Top Tree Trimming | San Fernando Valley CA,home,entidad/home,mantener slug 1:1
+/about/,About - top tree trimming,entity,entidad,mantener slug 1:1
+/contact/,Contact - top tree trimming,contacto,conversion,mantener slug 1:1
+/privacy-policy/,,legal,legal,mantener slug 1:1
+/tree-service-in-northridge/,Tree Service in Northridge,city-hub,geo/northridge,mantener slug 1:1
+/tree-service-in-north-hills/,Tree Service in North Hills,city-hub,geo/north-hills,mantener slug 1:1
+/tree-service-in-sylmar/,Tree Service in Sylmar,city-hub,geo/sylmar,mantener slug 1:1
+/tree-service-in-sherman-oaks/,Tree Service in Sherman Oaks,city-hub,geo/sherman-oaks,mantener slug 1:1
+/tree-service-in-woodland-hills/,Tree Service in Woodland Hills,city-hub,geo/woodland-hills,mantener slug 1:1
+/tree-service-in-burbank/,Tree Service in Burbank,city-hub,geo/burbank,mantener slug 1:1
+/tree-service-in-granada-hills/,Tree Service in Granada Hills,city-hub,geo/granada-hills,mantener slug 1:1
+/tree-service-in-porter-ranch/,Tree Service in Porter Ranch,city-hub,geo/porter-ranch,mantener slug 1:1
+/tree-service-in-pasadena/,Tree Service in Pasadena,city-hub,geo/pasadena,mantener slug 1:1
+/tree-service-in-san-dimas/,Tree Service in San Dimas,city-hub,geo/san-dimas,mantener slug 1:1
+/tree-service-in-baldwin-park/,Tree Service in Baldwin Park,city-hub,geo/baldwin-park,mantener slug 1:1
+/tree-service-in-canoga-park/,Tree Service in Canoga Park,city-hub,geo/canoga-park,mantener slug 1:1
+/tree-service-in-northridge/tree-trimming-in-northridge/,Tree Trimming in Northridge,city-service,geo/northridge/tree-trimming,mantener slug 1:1
+/tree-service-in-northridge/tree-pruning-in-northridge/,Tree Pruning in Northridge,city-service,geo/northridge/tree-pruning,mantener slug 1:1
+/tree-service-in-northridge/tree-removal-in-northridge/,Tree Removal in Northridge,city-service,geo/northridge/tree-removal,mantener slug 1:1
+/tree-service-in-northridge/stump-grinding-and-removal-in-northridge/,Stump Grinding and Removal in Northridge,city-service,geo/northridge/stump-grinding-and-removal,mantener slug 1:1
+/tree-service-in-north-hills/tree-trimming-in-north-hills/,Tree Trimming in North Hills,city-service,geo/north-hills/tree-trimming,mantener slug 1:1
+/tree-service-in-north-hills/tree-pruning-in-north-hills/,Tree Pruning in North Hills,city-service,geo/north-hills/tree-pruning,mantener slug 1:1
+/tree-service-in-north-hills/tree-removal-in-north-hills/,Tree Removal in North Hills,city-service,geo/north-hills/tree-removal,mantener slug 1:1
+/tree-service-in-north-hills/stump-grinding-and-removal-in-north-hills/,Stump Grinding and Removal in North Hills,city-service,geo/north-hills/stump-grinding-and-removal,mantener slug 1:1
+/tree-service-in-sylmar/tree-trimming-in-sylmar/,Tree Trimming in Sylmar,city-service,geo/sylmar/tree-trimming,mantener slug 1:1
+/tree-service-in-sylmar/tree-pruning-in-sylmar/,Tree Pruning in Sylmar,city-service,geo/sylmar/tree-pruning,mantener slug 1:1
+/tree-service-in-sylmar/tree-removal-in-sylmar/,Tree Removal in Sylmar,city-service,geo/sylmar/tree-removal,mantener slug 1:1
+/tree-service-in-sylmar/stump-grinding-and-removal-in-sylmar/,Stump Grinding and Removal in Sylmar,city-service,geo/sylmar/stump-grinding-and-removal,mantener slug 1:1
+/tree-service-in-sherman-oaks/tree-trimming-in-sherman-oaks/,Tree Trimming in Sherman Oaks,city-service,geo/sherman-oaks/tree-trimming,mantener slug 1:1
+/tree-service-in-sherman-oaks/tree-pruning-in-sherman-oaks/,Tree Pruning in Sherman Oaks,city-service,geo/sherman-oaks/tree-pruning,mantener slug 1:1
+/tree-service-in-sherman-oaks/tree-removal-in-sherman-oaks/,Tree Removal in Sherman Oaks,city-service,geo/sherman-oaks/tree-removal,mantener slug 1:1
+/tree-service-in-sherman-oaks/stump-grinding-and-removal-in-sherman-oaks/,Stump Grinding and Removal in Sherman Oaks,city-service,geo/sherman-oaks/stump-grinding-and-removal,mantener slug 1:1
+/tree-service-in-woodland-hills/tree-trimming-in-woodland-hills/,Tree Trimming in Woodland Hills,city-service,geo/woodland-hills/tree-trimming,mantener slug 1:1
+/tree-service-in-woodland-hills/tree-pruning-in-woodland-hills/,Tree Pruning in Woodland Hills,city-service,geo/woodland-hills/tree-pruning,mantener slug 1:1
+/tree-service-in-woodland-hills/tree-removal-in-woodland-hills/,Tree Removal in Woodland Hills,city-service,geo/woodland-hills/tree-removal,mantener slug 1:1
+/tree-service-in-woodland-hills/stump-grinding-and-removal-in-woodland-hills/,Stump Grinding and Removal in Woodland Hills,city-service,geo/woodland-hills/stump-grinding-and-removal,mantener slug 1:1
+/tree-service-in-burbank/tree-trimming-in-burbank/,Tree Trimming in Burbank,city-service,geo/burbank/tree-trimming,mantener slug 1:1
+/tree-service-in-burbank/tree-pruning-in-burbank/,Tree Pruning in Burbank,city-service,geo/burbank/tree-pruning,mantener slug 1:1
+/tree-service-in-burbank/tree-removal-in-burbank/,Tree Removal in Burbank,city-service,geo/burbank/tree-removal,mantener slug 1:1
+/tree-service-in-burbank/stump-grinding-and-removal-in-burbank/,Stump Grinding and Removal in Burbank,city-service,geo/burbank/stump-grinding-and-removal,mantener slug 1:1
+/tree-service-in-granada-hills/tree-trimming-in-granada-hills/,Tree Trimming in Granada Hills,city-service,geo/granada-hills/tree-trimming,mantener slug 1:1
+/tree-service-in-granada-hills/tree-pruning-in-granada-hills/,Tree Pruning in Granada Hills,city-service,geo/granada-hills/tree-pruning,mantener slug 1:1
+/tree-service-in-granada-hills/tree-removal-in-granada-hills/,Tree Removal in Granada Hills,city-service,geo/granada-hills/tree-removal,mantener slug 1:1
+/tree-service-in-granada-hills/stump-grinding-and-removal-in-granada-hills/,Stump Grinding and Removal in Granada Hills,city-service,geo/granada-hills/stump-grinding-and-removal,mantener slug 1:1
+/tree-service-in-porter-ranch/tree-trimming-in-porter-ranch/,Tree Trimming in Porter Ranch,city-service,geo/porter-ranch/tree-trimming,mantener slug 1:1
+/tree-service-in-porter-ranch/tree-pruning-in-porter-ranch/,Tree Pruning in Porter Ranch,city-service,geo/porter-ranch/tree-pruning,mantener slug 1:1
+/tree-service-in-porter-ranch/tree-removal-in-porter-ranch/,Tree Removal in Porter Ranch,city-service,geo/porter-ranch/tree-removal,mantener slug 1:1
+/tree-service-in-porter-ranch/stump-grinding-and-removal-in-porter-ranch/,Stump Grinding and Removal in Porter Ranch,city-service,geo/porter-ranch/stump-grinding-and-removal,mantener slug 1:1
+/local/,,guides-hub,topical,mantener slug 1:1
+/local/tree-removal-cost-breakdown-standards/,,articulo-local,topical,mantener slug 1:1
+/local/tree-pruning-vs-trimming-guide/,,articulo-local,topical,mantener slug 1:1
+/local/best-time-to-prune-trees/,,articulo-local,topical,mantener slug 1:1
+/local/what-is-pruning-a-tree/,,articulo-local,topical,mantener slug 1:1
