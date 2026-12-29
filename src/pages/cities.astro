@@ -8,6 +8,35 @@ const description =
   'Tree service areas across the San Fernando and San Gabriel Valleys: 11 cities from Woodland Hills to San Dimas. Free estimate: (818) 390-9264.';
 const canonicalUrl = `${BUSINESS_CONFIG.siteUrl}/cities/`;
 
+// Short hub copy only; the full local summary lives on each city page.
+const CITY_AREA: Record<string, string> = {
+  Northridge: 'San Fernando Valley',
+  'North Hills': 'San Fernando Valley',
+  Sylmar: 'San Fernando Valley',
+  'Sherman Oaks': 'San Fernando Valley',
+  'Woodland Hills': 'San Fernando Valley',
+  Burbank: 'San Fernando Valley',
+  'Granada Hills': 'San Fernando Valley',
+  'Porter Ranch': 'San Fernando Valley',
+  Pasadena: 'San Gabriel Valley',
+  'Baldwin Park': 'San Gabriel Valley',
+  'San Dimas': 'San Gabriel Valley',
+};
+
+const CITY_SHORT_DESC: Record<string, string> = {
+  Northridge: 'Trimming, deadwood pruning, sectional removal and stump grinding for homes and property managers near CSUN.',
+  'North Hills': 'Residential and commercial trimming, structural pruning and tight-lot removal east and west of I-405.',
+  Sylmar: 'Wind-safe trimming and hazardous removal for foothill homes, equestrian properties and local businesses.',
+  'Sherman Oaks': 'Precision trimming, structural pruning and compact-access stump grinding on hillside and canyon streets.',
+  'Woodland Hills': 'Professional trimming, native-aware pruning and hazardous removal for canyon and hillside properties.',
+  Burbank: 'Residential and commercial tree care across Burbank neighborhoods, from tight backyards to larger lots.',
+  'Granada Hills': 'Wind-aware trimming, structural pruning, sectional removal and stump grinding in the north Valley.',
+  'Porter Ranch': 'Trimming and removal for gated HOA neighborhoods and hillside homes, with gate access coordinated ahead.',
+  Pasadena: 'Heritage-conscious pruning, careful sectional removal, palm skinning and stump grinding.',
+  'Baldwin Park': 'Tree trimming, hazardous removal, palm skinning and stump grinding for homes and commercial facilities.',
+  'San Dimas': 'Structural deadwood pruning, hillside removal, palm skinning and stump grinding near the foothills.',
+};
+
 const schema: Record<string, unknown>[] = [
   {
     '@type': 'CollectionPage',
@@ -62,20 +91,33 @@ const schema: Record<string, unknown>[] = [
     <div class="cities-hub-grid">
       {CITIES_LIST.map((city) => (
         <article class="city-hub-card">
-          <h2><a href={`/${city.hubSlug}/`}>Tree Service in {city.cityName}, CA</a></h2>
-          <p>{city.directLocalSummary}</p>
-          <p class="city-hub-meta">
-            ZIPs: {city.zipCodes.join(', ')} &middot; {city.phone}
-          </p>
-          <a href={`/${city.hubSlug}/`} class="city-hub-link">View {city.cityName} tree service &rarr;</a>
+          <div class="city-hub-head">
+            <h2>{city.cityName}, CA</h2>
+            <span class="city-hub-badge">{CITY_AREA[city.cityName]}</span>
+          </div>
+          <p class="city-hub-desc">{CITY_SHORT_DESC[city.cityName]}</p>
+          <ul class="city-hub-zips" aria-label={`ZIP codes served in ${city.cityName}`}>
+            {city.zipCodes.slice(0, 4).map((zip) => <li>{zip}</li>)}
+            {city.zipCodes.length > 4 && <li>+{city.zipCodes.length - 4} more</li>}
+          </ul>
+          <div class="city-hub-foot">
+            <a class="city-hub-phone" href={`tel:${city.phone.replace(/\D/g, '')}`}>{city.phone}</a>
+            <a class="city-hub-link" href={`/${city.hubSlug}/`}>
+              View {city.cityName} Services <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </article>
       ))}
-    </div>
 
-    <p style="margin-top: 2rem;">
-      Do not see your city? Call <a href={`tel:${BUSINESS_CONFIG.phoneTel}`}>{BUSINESS_CONFIG.phone}</a>
-      and we will confirm coverage for your ZIP code.
-    </p>
+      <article class="city-hub-card city-hub-cta">
+        <h2>Don&rsquo;t see your city?</h2>
+        <p>
+          Call <a href={`tel:${BUSINESS_CONFIG.phoneTel}`}>{BUSINESS_CONFIG.phone}</a> and we
+          will confirm coverage for your ZIP code across LA County.
+        </p>
+        <a class="city-hub-cta-btn" href="/contact/">Free Estimate</a>
+      </article>
+    </div>
   </section>
 
   <style>
@@ -86,14 +128,123 @@ const schema: Record<string, unknown>[] = [
       margin-top: 2rem;
     }
     .city-hub-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
       border: 1px solid #e2e8f0;
+      border-top: 4px solid var(--color-primary, #0e5a2a);
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1.5rem;
       background: #fff;
+      box-shadow: 0 1px 2px rgba(11, 31, 19, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .city-hub-card h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
-    .city-hub-card h2 a { color: inherit; text-decoration: none; }
-    .city-hub-meta { font-size: 0.85rem; color: #64748b; }
-    .city-hub-link { font-weight: 700; }
+    .city-hub-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(11, 31, 19, 0.14);
+    }
+    .city-hub-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .city-hub-card h2 { font-size: 1.25rem; margin: 0; }
+    .city-hub-card:hover h2 { color: var(--color-primary, #0e5a2a); }
+    .city-hub-badge {
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #166534;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .city-hub-desc {
+      margin: 0.75rem 0 0;
+      font-size: 0.925rem;
+      line-height: 1.55;
+      color: #475569;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .city-hub-zips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      list-style: none;
+      margin: 1rem 0 0;
+      padding: 0;
+    }
+    .city-hub-zips li {
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .city-hub-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+    .city-hub-zips + .city-hub-foot { margin-top: 1.25rem; }
+    .city-hub-phone {
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e293b;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .city-hub-phone:hover { color: var(--color-primary, #0e5a2a); text-decoration: underline; }
+    .city-hub-link {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #15803d;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    /* Whole card clickable via the View link; phone stays clickable above it. */
+    .city-hub-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+    }
+    .city-hub-link span { display: inline-block; transition: transform 0.18s ease; }
+    .city-hub-card:hover .city-hub-link span { transform: translateX(3px); }
+    .city-hub-cta {
+      background: #14532d;
+      border-color: #14532d;
+      border-top-color: #14532d;
+      color: #f0fdf4;
+      justify-content: center;
+    }
+    .city-hub-cta h2 { color: #fff; }
+    .city-hub-cta:hover h2 { color: #fff; }
+    .city-hub-cta p { margin: 0.75rem 0 0; line-height: 1.55; color: #dcfce7; }
+    .city-hub-cta p a { color: #fff; font-weight: 700; }
+    .city-hub-cta-btn {
+      align-self: flex-start;
+      margin-top: 1.25rem;
+      border-radius: 999px;
+      background: #fff;
+      color: #14532d;
+      padding: 0.65rem 1.4rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .city-hub-cta-btn:hover { background: #dcfce7; }
   </style>
 </BaseLayout>
