@@ -1,0 +1,341 @@
+---
+import '../styles/globals.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { BUSINESS_CONFIG, formatPhoneToTel } from '../data/business';
+import { CITIES_LIST } from '../data/cities';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  displayPhone?: string;
+  schemaGraph?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/images/hero-tree-service.webp',
+  noindex = false,
+  displayPhone = BUSINESS_CONFIG.phone,
+  schemaGraph,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL(BUSINESS_CONFIG.siteUrl);
+const rawPath = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonicalUrl = new URL(normalizedPath, siteOrigin).toString();
+const ogImageUrl = new URL(ogImage, siteOrigin).toString();
+const telHref = `tel:${formatPhoneToTel(displayPhone)}`;
+
+const canonicalLocalBusiness: Record<string, unknown> = {
+  '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+  '@id': BUSINESS_CONFIG.canonicalId,
+  name: BUSINESS_CONFIG.name,
+  url: `${BUSINESS_CONFIG.siteUrl}/`,
+  telephone: BUSINESS_CONFIG.phoneE164,
+  foundingDate: BUSINESS_CONFIG.foundedYear,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${BUSINESS_CONFIG.siteUrl}/#logo`,
+    url: `${BUSINESS_CONFIG.siteUrl}/images/logo.webp`,
+  },
+  image: `${BUSINESS_CONFIG.siteUrl}/images/hero-tree-service.webp`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS_CONFIG.streetAddress,
+    addressLocality: BUSINESS_CONFIG.city,
+    addressRegion: BUSINESS_CONFIG.state,
+    postalCode: BUSINESS_CONFIG.postalCode,
+    addressCountry: BUSINESS_CONFIG.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: BUSINESS_CONFIG.geo.latitude,
+    longitude: BUSINESS_CONFIG.geo.longitude,
+  },
+  hasMap: BUSINESS_CONFIG.hasMapUrl,
+  sameAs: [
+    BUSINESS_CONFIG.facebookUrl,
+    BUSINESS_CONFIG.hasMapUrl,
+  ],
+  knowsAbout: [
+    'Tree Trimming',
+    'Tree Pruning',
+    'Tree Removal',
+    'Stump Grinding and Removal',
+    'Palm Tree Skinning',
+    '24/7 Emergency Tree Service',
+    'ISA Arboriculture',
+    'ANSI Z133.1 Tree Care Safety',
+  ],
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'San Fernando Valley, California' },
+    { '@type': 'AdministrativeArea', name: 'Los Angeles County, California' },
+    ...CITIES_LIST.map((city) => ({
+      '@type': 'City',
+      name: `${city.cityName}, California`,
+      sameAs: city.wikipediaUrl,
+    })),
+  ],
+};
+
+const baseWebSite: Record<string, unknown> = {
+  '@type': 'WebSite',
+  '@id': BUSINESS_CONFIG.websiteId,
+  url: `${BUSINESS_CONFIG.siteUrl}/`,
+  name: BUSINESS_CONFIG.name,
+  publisher: { '@id': BUSINESS_CONFIG.canonicalId },
+};
+
+const defaultWebPage: Record<string, unknown> = {
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  isPartOf: { '@id': BUSINESS_CONFIG.websiteId },
+  about: { '@id': BUSINESS_CONFIG.canonicalId },
+};
+
+const fullSchema = {
+  '@context': 'https://schema.org',
+  '@graph': schemaGraph
+    ? [canonicalLocalBusiness, baseWebSite, ...schemaGraph]
+    : [canonicalLocalBusiness, baseWebSite, defaultWebPage],
+};
+
+const { gtmId, ga4Id, metaPixelId, turnstileSiteKey } = BUSINESS_CONFIG.tracking;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/webp" href="/images/logo.webp" />
+    <link rel="apple-touch-icon" href="/images/logo.webp" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={BUSINESS_CONFIG.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={title} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Non-blocking Oswald + Inter Google Fonts (Mendez Design System + Fast LCP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      />
+    </noscript>
+
+    <!-- Schema.org @graph JSON-LD -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(fullSchema)} />
+
+    {/* TODO: GTM / GA4 / Meta Pixel — only render when Abraham sets verified IDs in src/data/business.ts */}
+    {gtmId && (
+      <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
+    )}
+    {ga4Id && (
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+    )}
+    {metaPixelId && (
+      <script is:inline define:vars={{ metaPixelId }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', metaPixelId);
+        fbq('track', 'PageView');
+      </script>
+    )}
+    {turnstileSiteKey && (
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Top Announcement Bar (Mendez Model) -->
+    <div class="top-announcement-bar">
+      <div class="top-bar-container">
+        <div class="top-bar-left">
+          <span class="live-dot"></span>
+          <span>Available 24/7 Emergency Tree Service &bull; Since 1985</span>
+        </div>
+        <div class="top-bar-right">
+          <span class="top-badge-item">ISA Certified Arborists &bull; Licensed, Bonded &amp; Insured</span>
+          <span class="top-bar-divider">|</span>
+          <a href={telHref} class="top-phone-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
+            </svg>
+            <span>{displayPhone}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <Header currentPath={normalizedPath} displayPhone={displayPhone} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Fixed Mobile Call Bar -->
+    <div class="mobile-fixed-call-bar" aria-label="Call for a free tree estimate">
+      <a href={telHref} class="mobile-fixed-call-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
+        </svg>
+        <span>CALL {displayPhone} &mdash; FREE ESTIMATE</span>
+      </a>
+    </div>
+
+    <script is:inline>
+      (function () {
+        // 1. Mobile Hamburger Menu
+        var toggleBtn = document.getElementById('mobile-menu-toggle');
+        var drawer = document.getElementById('mobile-menu-drawer');
+        if (toggleBtn && drawer) {
+          toggleBtn.addEventListener('click', function () {
+            var isOpen = drawer.classList.toggle('open');
+            toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+          var links = drawer.querySelectorAll('a');
+          for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener('click', function () {
+              drawer.classList.remove('open');
+              toggleBtn.setAttribute('aria-expanded', 'false');
+            });
+          }
+        }
+
+        // 2. Populate exact origin_url on every EstimateForm
+        var originInputs = document.querySelectorAll('input[data-origin-url]');
+        for (var j = 0; j < originInputs.length; j++) {
+          originInputs[j].value = window.location.href;
+        }
+
+        // 3. Check ?estimate=sent fallback query parameter
+        if (window.location.search.indexOf('estimate=sent') !== -1) {
+          var firstFeedback = document.querySelector('[data-form-feedback]');
+          if (firstFeedback) {
+            firstFeedback.className = 'estimate-feedback is-success';
+            firstFeedback.textContent = 'Thank you! Your free tree estimate request has been received. Our team will contact you shortly.';
+          }
+        }
+
+        // 4. Progressive AJAX submission for EstimateForm with 10s safety & phone fallback
+        var forms = document.querySelectorAll('form[data-estimate-form]');
+        for (var f = 0; f < forms.length; f++) {
+          forms[f].addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var formEl = this;
+            var card = formEl.closest('[data-estimate-card]');
+            var feedback = card ? card.querySelector('[data-form-feedback]') : null;
+            var btn = formEl.querySelector('[data-submit-btn]');
+            var fallbackPhone = (card && card.getAttribute('data-fallback-phone')) || '(818) 390-9264';
+
+            if (btn) btn.disabled = true;
+            if (feedback) {
+              feedback.className = 'estimate-feedback';
+              feedback.textContent = '';
+            }
+
+            var fd = new FormData(formEl);
+            if (!fd.get('origin_url')) {
+              fd.set('origin_url', window.location.href);
+            }
+
+            fetch(formEl.action, {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: fd,
+            })
+              .then(function (res) {
+                return res.json().catch(function () { return {}; }).then(function (data) {
+                  if (!res.ok) {
+                    throw new Error(data.error || ('Please call us directly at ' + fallbackPhone + '.'));
+                  }
+                  if (feedback) {
+                    feedback.className = 'estimate-feedback is-success';
+                    feedback.textContent =
+                      'Estimate request received! Thank you — a Top Tree Trimming specialist will call you shortly. Need urgent 24/7 dispatch? Call ' +
+                      fallbackPhone +
+                      '.';
+                  }
+                  formEl.reset();
+                  var originField = formEl.querySelector('input[data-origin-url]');
+                  if (originField) originField.value = window.location.href;
+                });
+              })
+              .catch(function (err) {
+                if (feedback) {
+                  feedback.className = 'estimate-feedback is-error';
+                  feedback.textContent =
+                    (err && err.message) ||
+                    ('Unable to send online right now. Please call us at ' + fallbackPhone + '.');
+                }
+              })
+              .finally(function () {
+                if (btn) btn.disabled = false;
+              });
+          });
+        }
+
+        // 5. Click-to-Load Google Maps Facade
+        var mapBtns = document.querySelectorAll('button[data-load-map]');
+        for (var m = 0; m < mapBtns.length; m++) {
+          mapBtns[m].addEventListener('click', function () {
+            var src = this.getAttribute('data-load-map');
+            var title = this.getAttribute('data-map-title') || 'Top Tree Trimming Map';
+            var box = this.closest('[data-map-facade]');
+            if (!box || !src) return;
+            var iframe = document.createElement('iframe');
+            iframe.src = src;
+            iframe.title = title;
+            iframe.loading = 'lazy';
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            iframe.allowFullscreen = true;
+            box.innerHTML = '';
+            box.appendChild(iframe);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import { BUSINESS_CONFIG } from '../../data/business';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('local');
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article, allArticles: articles },
+  }));
+}
+
+const { article, allArticles } = Astro.props;
+const { Content } = await render(article);
+const canonicalPath = `/local/${article.data.slug}/`;
+const canonicalUrl = `${BUSINESS_CONFIG.siteUrl}${canonicalPath}`;
+
+const rawTitle = `${article.data.title} | Top Tree Trimming`;
+const seoTitle = rawTitle.length <= 60 ? rawTitle : article.data.title.slice(0, 59);
+
+const relatedArticles = allArticles
+  .filter((a) => a.data.slug !== article.data.slug)
+  .slice(0, 4);
+
+const articleSchema: Record<string, unknown>[] = [
+  {
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: article.data.title,
+    description: article.data.description,
+    datePublished: article.data.date.toISOString(),
+    image: `${BUSINESS_CONFIG.siteUrl}/images/hero-tree-service.webp`,
+    author: { '@id': BUSINESS_CONFIG.canonicalId },
+    publisher: { '@id': BUSINESS_CONFIG.canonicalId },
+    mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: seoTitle,
+    description: article.data.description,
+    isPartOf: { '@id': BUSINESS_CONFIG.websiteId },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumbs`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BUSINESS_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tree Care Guides', item: `${BUSINESS_CONFIG.siteUrl}/local/` },
+      { '@type': 'ListItem', position: 3, name: article.data.title, item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={article.data.description}
+  canonicalPath={canonicalPath}
+  schemaGraph={articleSchema}
+>
+  <nav aria-label="Breadcrumbs" class="breadcrumbs-bar">
+    <div class="container">
+      <ol class="breadcrumbs-list">
+        <li><a href="/">Home</a></li>
+        <li class="breadcrumbs-sep" aria-hidden="true">&gt;</li>
+        <li><a href="/local/">Tree Care Guides</a></li>
+        <li class="breadcrumbs-sep" aria-hidden="true">&gt;</li>
+        <li class="breadcrumbs-current" aria-current="page">{article.data.title}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="section-slate">
+    <div class="container">
+      <article class="article-shell">
+        <span class="section-tag">
+          ISA Arborist Guide &bull; {article.data.date.toISOString().slice(0, 10)}
+        </span>
+        <h1>{article.data.title}</h1>
+
+        <Content />
+
+        <div style="margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid #dce6df; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+          <a href="/local/" style="font-weight: 700; color: var(--color-primary);">&larr; All Tree Care Guides</a>
+          <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="btn-primary-green">
+            Free On-Site Estimate: {BUSINESS_CONFIG.phone}
+          </a>
+        </div>
+      </article>
+
+      {relatedArticles.length > 0 && (
+        <div style="max-width: 880px; margin: 2.5rem auto 0;">
+          <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Related Tree Care Guides</h2>
+          <div class="location-cards-grid">
+            {relatedArticles.map((rel) => (
+              <a href={`/local/${rel.data.slug}/`} class="location-card-link">
+                <span class="location-dot"></span>
+                <span>{rel.data.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="estimate">
+    <div class="container" style="max-width: 680px;">
+      <EstimateForm
+        title="Schedule a Free On-Site Arborist Inspection"
+        subtitle="Serving San Fernando Valley & Los Angeles County since 1985"
+      />
+    </div>
+  </section>
+</BaseLayout>

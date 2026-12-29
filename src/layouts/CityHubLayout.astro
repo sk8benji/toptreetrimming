@@ -1,0 +1,425 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import MapFacade from '../components/MapFacade.astro';
+import { BUSINESS_CONFIG, formatPhoneToE164, formatPhoneToTel } from '../data/business';
+import { CORE_SERVICES, ADDITIONAL_SERVICES } from '../data/services';
+import { CITIES_BY_KEY, type CityData } from '../data/cities';
+
+interface Props {
+  city: CityData;
+}
+
+const { city } = Astro.props;
+const canonicalUrl = `${BUSINESS_CONFIG.siteUrl}/${city.hubSlug}/`;
+const telHref = `tel:${formatPhoneToTel(city.phone)}`;
+const cityAddressDisplay =
+  city.hasVerifiedStreetAddress && city.streetAddress && city.postalCode
+    ? `${city.streetAddress}, ${city.cityName}, CA ${city.postalCode}`
+    : undefined;
+
+const nearbyCities = city.nearbyCityKeys
+  .map((k) => CITIES_BY_KEY[k])
+  .filter((c): c is CityData => Boolean(c));
+
+// Build Schema @graph nodes for this City Hub
+const cityBusinessId = city.hasDedicatedGbp
+  ? `${canonicalUrl}#localbusiness`
+  : BUSINESS_CONFIG.canonicalId;
+
+const schemaNodes: Record<string, unknown>[] = [];
+
+if (city.hasDedicatedGbp && city.key !== 'canoga-park') {
+  const dedicatedGbpNode: Record<string, unknown> = {
+    '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+    '@id': cityBusinessId,
+    name: `${BUSINESS_CONFIG.name} — ${city.cityName}`,
+    url: canonicalUrl,
+    telephone: formatPhoneToE164(city.phone),
+    hasMap: city.hasMapUrl,
+    parentOrganization: { '@id': BUSINESS_CONFIG.canonicalId },
+    areaServed: {
+      '@type': 'City',
+      name: `${city.cityName}, California`,
+      sameAs: [city.wikipediaUrl, city.wikidataUrl],
+    },
+  };
+  if (city.hasVerifiedStreetAddress && city.streetAddress && city.postalCode) {
+    dedicatedGbpNode.address = {
+      '@type': 'PostalAddress',
+      streetAddress: city.streetAddress,
+      addressLocality: city.cityName,
+      addressRegion: 'CA',
+      postalCode: city.postalCode,
+      addressCountry: 'US',
+    };
+  }
+  schemaNodes.push(dedicatedGbpNode);
+}
+
+const serviceId = `${canonicalUrl}#service`;
+schemaNodes.push(
+  {
+    '@type': 'Service',
+    '@id': serviceId,
+    name: `Tree Service in ${city.cityName}, CA`,
+    serviceType: 'Tree Trimming, Tree Pruning, Tree Removal, and Stump Grinding',
+    provider: { '@id': cityBusinessId },
+    areaServed: [
+      {
+        '@type': 'City',
+        name: `${city.cityName}, California`,
+        sameAs: [city.wikipediaUrl, city.wikidataUrl],
+      },
+      ...city.zipCodes.map((zip) => ({
+        '@type': 'PostalCode',
+        postalCode: zip,
+        addressCountry: 'US',
+      })),
+    ],
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: city.metaTitle,
+    description: city.metaDescription,
+    isPartOf: { '@id': BUSINESS_CONFIG.websiteId },
+    mainEntity: { '@id': serviceId },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumbs`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BUSINESS_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: `${city.cityName} Tree Service`, item: canonicalUrl },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: city.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  }
+);
+---
+
+<BaseLayout
+  title={city.metaTitle}
+  description={city.metaDescription}
+  canonicalPath={`/${city.hubSlug}/`}
+  displayPhone={city.phone}
+  schemaGraph={schemaNodes}
+>
+  <!-- 1. Hero Section with Integrated Estimate Form -->
+  <section class="hero-section" id="estimate">
+    <div class="hero-bg-media">
+      <img
+        src="/images/hero-tree-service.webp"
+        alt={`Certified arborist crew performing tree service in ${city.cityName}, CA`}
+        width="1440"
+        height="810"
+        class="hero-bg-img"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content-grid">
+      <div>
+        <div class="hero-badge-pill">
+          <span class="live-dot"></span>
+          <span>{city.regionLabel} &bull; 24/7 Dispatch</span>
+        </div>
+        <h1 class="hero-main-title">{city.h1}</h1>
+        <p class="hero-sub-text">{city.directLocalSummary}</p>
+
+        <div class="hero-cta-row">
+          <a href={telHref} class="btn-accent-lime">
+            Call {city.phone}
+          </a>
+          <a href="#city-services" class="btn-secondary-white">
+            Explore {city.cityName} Tree Services
+          </a>
+        </div>
+
+        <div class="hero-credentials-strip">
+          <span class="credential-glass-pill"><span class="credential-check">✓</span> ISA Certified Arborists</span>
+          <span class="credential-glass-pill"><span class="credential-check">✓</span> OSHA &amp; ANSI Z133.1</span>
+          <span class="credential-glass-pill"><span class="credential-check">✓</span> Licensed, Bonded &amp; Insured</span>
+        </div>
+      </div>
+
+      <div>
+        <EstimateForm
+          title={`Free Estimate in ${city.cityName}`}
+          subtitle={`Serving ZIP codes ${city.zipCodes.join(', ')}`}
+          defaultCity={city.cityName}
+          fallbackPhone={city.phone}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Visible Breadcrumbs Bar -->
+  <nav aria-label="Breadcrumbs" class="breadcrumbs-bar">
+    <div class="container">
+      <ol class="breadcrumbs-list">
+        <li><a href="/">Home</a></li>
+        <li class="breadcrumbs-sep" aria-hidden="true">&gt;</li>
+        <li><a href="/#service-area">Service Areas</a></li>
+        <li class="breadcrumbs-sep" aria-hidden="true">&gt;</li>
+        <li class="breadcrumbs-current" aria-current="page">Tree Service in {city.cityName}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- 3. Services for Homes & Businesses in [City] -->
+  <section class="section-slate" id="city-services">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">{city.cityName}, CA Arboriculture</span>
+        <h2 class="section-main-title">Tree Services for Homes and Businesses in {city.cityName}</h2>
+        <div class="section-divider"></div>
+        <p class="section-description">
+          Residential, HOA, and commercial tree care tailored to {city.cityName} tree species, property layouts, and seasonal wind patterns.
+        </p>
+      </div>
+
+      <div class="services-grid-4">
+        {CORE_SERVICES.map((service) => {
+          const localCtx = city.serviceLocalContext[service.key];
+          const subpageHref = city.hasServiceSubpages
+            ? `/${city.hubSlug}/${service.urlPrefix}-in-${city.key}/`
+            : '#estimate';
+          const btnLabel = city.hasServiceSubpages
+            ? `${service.shortName} in ${city.cityName} →`
+            : `Request ${service.shortName} Quote`;
+
+          return (
+            <article class="service-card-item">
+              <div class="service-card-img-wrapper">
+                <img
+                  src={service.image}
+                  alt={`${service.name} in ${city.cityName}, CA`}
+                  width="480"
+                  height="360"
+                  class="service-card-img"
+                  loading="lazy"
+                />
+                <span class="service-card-badge">{service.badge}</span>
+              </div>
+              <div class="service-card-body">
+                <h3 class="service-card-title">{service.name}</h3>
+                <p class="service-card-text">{localCtx.localProblem}</p>
+                <ul class="service-card-features">
+                  <li>
+                    <span class="feature-check">✓</span>
+                    <span>{localCtx.localDiagnostic}</span>
+                  </li>
+                  <li>
+                    <span class="feature-check">✓</span>
+                    <span>{localCtx.localExecutionNote}</span>
+                  </li>
+                </ul>
+                <a href={subpageHref} class="service-card-btn">
+                  {btnLabel}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Palm Skinning & 24/7 Emergency Strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.75rem;">
+        {ADDITIONAL_SERVICES.map((extra) => (
+          <div class="info-highlight-box">
+            <h3>{extra.name} in {city.cityName}</h3>
+            <p style="font-size: 0.92rem; color: #475569; margin-bottom: 0.75rem;">{extra.shortDescription}</p>
+            <a href={telHref} style="color: var(--color-primary); font-weight: 700; font-size: 0.9rem;">
+              Schedule in {city.cityName}: {city.phone} &rarr;
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Local Factors, Property Types & Tree Species in [City] -->
+  <section class="section">
+    <div class="container prose-grid">
+      <div class="prose-col">
+        <span class="section-tag">Local Field Context</span>
+        <h2>Local Factors Affecting Trees and Properties in {city.cityName}</h2>
+        <p>{city.localClimateAndTreeFactors}</p>
+
+        <h3>Property Types We Serve in {city.cityName}</h3>
+        <p>{city.propertyTypes}</p>
+
+        <h3>Field Problems and Arborist Work in {city.cityName}</h3>
+        <p>{city.localProblemsAndFieldWork}</p>
+
+        <h3>Permits, Protected Species, and Local Ordinances</h3>
+        <p>{city.ordinanceAndPermitContext}</p>
+      </div>
+
+      <aside class="prose-sticky-col">
+        <img
+          src="/images/crew-arborist-inspection.webp"
+          alt={`Certified arborist inspecting tree health in ${city.cityName}, CA`}
+          width="480"
+          height="360"
+          class="prose-image"
+          loading="lazy"
+        />
+
+        <div class="info-highlight-box">
+          <h3>Common Tree Species in {city.cityName}</h3>
+          <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem;">
+            {city.dominantTreeSpecies.map((sp) => (
+              <li><span class="feature-check">✓</span> {sp}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="info-highlight-box">
+          <h3>Neighborhoods &amp; ZIP Codes Covered</h3>
+          <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">
+            <strong>ZIP Codes:</strong> {city.zipCodes.join(', ')}
+          </p>
+          <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">
+            <strong>Neighborhoods:</strong> {city.neighborhoods.join(' • ')}
+          </p>
+          <p style="font-size: 0.85rem; color: #475569;">
+            <strong>Dispatch Routes:</strong> {city.corridorsAndRoutes}.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 5. 4-Step Local Service Process -->
+  <section class="section-slate">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Transparent &amp; Safe</span>
+        <h2 class="section-main-title">Our Local Service Process in {city.cityName}</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="steps-grid-4">
+        <div class="step-card-item">
+          <div class="step-number-circle">1</div>
+          <h3 class="step-title">Call or Request Online</h3>
+          <p class="step-text">
+            Reach us at {city.phone} or submit your {city.cityName} ZIP code and tree concern through our estimate form.
+          </p>
+        </div>
+        <div class="step-card-item">
+          <div class="step-number-circle">2</div>
+          <h3 class="step-title">On-Site Arborist Evaluation</h3>
+          <p class="step-text">
+            We inspect canopy health, branch unions, rigging drop zones, gate width, and municipal protected-tree rules in person.
+          </p>
+        </div>
+        <div class="step-card-item">
+          <div class="step-number-circle">3</div>
+          <h3 class="step-title">ANSI Z133.1 Execution</h3>
+          <p class="step-text">
+            ISA-guided climbers and ground crews trim, prune, remove, or grind stumps using spikeless access and rope lowering.
+          </p>
+        </div>
+        <div class="step-card-item">
+          <div class="step-number-circle">4</div>
+          <h3 class="step-title">Chip, Haul &amp; Clean Sweep</h3>
+          <p class="step-text">
+            All brush and heavy wood are chipped and hauled away, leaving your {city.cityName} roofs, patios, and walkways spotless.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. City FAQs (Visible = FAQPage Schema) -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">{city.cityName} Tree Care Answers</span>
+        <h2 class="section-main-title">Frequently Asked Questions About Tree Service in {city.cityName}</h2>
+        <div class="section-divider"></div>
+      </div>
+      <FaqAccordion faqs={city.faqs} />
+    </div>
+  </section>
+
+  <!-- 7. Local Dispatch & Click-to-Load Map Facade -->
+  <MapFacade
+    heading={`Serving the ${city.cityName}, CA Community`}
+    phone={city.phone}
+    addressDisplay={cityAddressDisplay}
+    serviceAreaNote={city.napNote || `${city.corridorsAndRoutes} (Base yard: ${BUSINESS_CONFIG.fullAddress}).`}
+    hasMapUrl={city.hasMapUrl}
+    mapEmbedQueryUrl={city.mapEmbedQueryUrl}
+  />
+
+  <!-- 8. Nearby Cities & Helpful Tree Care Guides -->
+  <section class="section-slate">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Regional Coverage &amp; Guides</span>
+        <h2 class="section-main-title">Nearby Service Areas &amp; Homeowner Guides</h2>
+      </div>
+
+      <div class="location-cards-grid" style="margin-bottom: 1.75rem;">
+        {nearbyCities.map((nc) => (
+          <a href={`/${nc.hubSlug}/`} class="location-card-link">
+            <span class="location-dot"></span>
+            <span>Tree Service in {nc.cityName}, CA</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="location-cards-grid">
+        <a href="/local/tree-pruning-vs-trimming-guide/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>Guide: Tree Pruning vs. Trimming</span>
+        </a>
+        <a href="/local/best-time-to-prune-trees/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>Guide: Best Time to Prune Trees</span>
+        </a>
+        <a href="/local/tree-removal-cost-breakdown-standards/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>Guide: Tree Removal Cost Factors</span>
+        </a>
+        <a href="/contact/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>Request Free Estimate in {city.cityName}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Final CTA Banner -->
+  <section class="pre-footer-cta">
+    <div class="container cta-banner-box">
+      <h2>Need Tree Service in {city.cityName}, CA?</h2>
+      <p>
+        Call {city.phone} to confirm crew availability for your ZIP code ({city.zipCodes.join(', ')}) or schedule a free written on-site inspection.
+      </p>
+      <div class="cta-banner-buttons">
+        <a href="#estimate" class="btn-accent-lime">Request Free Estimate</a>
+        <a href={telHref} class="btn-secondary-white">Call {city.phone}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

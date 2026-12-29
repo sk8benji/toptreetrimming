@@ -1,0 +1,38 @@
+---
+import CityServiceLayout from '../../../layouts/CityServiceLayout.astro';
+import { CITIES_WITH_SERVICE_SUBPAGES, type CityData } from '../../../data/cities';
+import { CORE_SERVICES, type ServicePillar } from '../../../data/services';
+
+export function getStaticPaths() {
+  // HARD RULE (PROMPT-ANTIGRAVITY.md):
+  // Generate ONLY the 32 existing city+service combinations (8 approved cities x 4 services).
+  // Do NOT create combinations for pasadena, san-dimas, baldwin-park, or canoga-park.
+  const paths: {
+    params: { cityHub: string; cityService: string };
+    props: { city: CityData; service: ServicePillar };
+  }[] = [];
+
+  for (const city of CITIES_WITH_SERVICE_SUBPAGES) {
+    for (const service of CORE_SERVICES) {
+      paths.push({
+        params: {
+          cityHub: city.hubSlug,
+          cityService: `${service.urlPrefix}-in-${city.key}`,
+        },
+        props: { city, service },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  city: CityData;
+  service: ServicePillar;
+}
+
+const { city, service } = Astro.props;
+---
+
+<CityServiceLayout city={city} service={service} />

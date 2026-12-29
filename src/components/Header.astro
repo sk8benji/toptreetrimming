@@ -1,0 +1,410 @@
+---
+import { BUSINESS_CONFIG, formatPhoneToTel } from '../data/business';
+import { CORE_SERVICES } from '../data/services';
+import { CITIES_LIST } from '../data/cities';
+
+interface Props {
+  currentPath?: string;
+  displayPhone?: string;
+}
+
+const {
+  currentPath = '/',
+  displayPhone = BUSINESS_CONFIG.phone,
+} = Astro.props;
+
+const telHref = `tel:${formatPhoneToTel(displayPhone)}`;
+const isAreaActive = currentPath.startsWith('/tree-service-in-');
+---
+
+<header class="main-header">
+  <div class="header-inner container">
+    <!-- Brand Logo (Uploaded Top Tree Trimming Los Angeles Logo) -->
+    <a href="/" class="brand-logo" aria-label="Top Tree Trimming Home">
+      <img
+        src="/images/logo.webp"
+        alt="Top Tree Trimming Los Angeles Logo"
+        width="82"
+        height="82"
+        class="logo-image"
+        loading="eager"
+      />
+      <div class="brand-text-lockup">
+        <span class="brand-title"><span class="brand-top">TOP</span> TREE TRIMMING</span>
+        <span class="brand-sub">San Fernando Valley &amp; LA &bull; Since 1985</span>
+      </div>
+    </a>
+
+    <!-- Commercial-Only Desktop Navigation (5 items per Silo Navigation SOP) -->
+    <nav class="desktop-nav" aria-label="Main Commercial Navigation">
+      <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Home</a>
+
+      <div class="nav-dropdown-wrap">
+        <a href="/#services" class="nav-link">
+          Tree Services
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="nav-dropdown-panel">
+          {CORE_SERVICES.map((s) => (
+            <a href={`/#${s.key}`} class="dropdown-item">
+              <span>{s.name}</span>
+              <span class="dropdown-arrow">&rarr;</span>
+            </a>
+          ))}
+          <a href="/#palm-emergency" class="dropdown-item">
+            <span>Palm Tree Skinning &amp; Cleaning</span>
+            <span class="dropdown-arrow">&rarr;</span>
+          </a>
+          <a href="/#palm-emergency" class="dropdown-item">
+            <span>24/7 Emergency Tree Service</span>
+            <span class="dropdown-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown-wrap">
+        <a href="/#service-area" class={`nav-link ${isAreaActive ? 'active' : ''}`}>
+          Service Areas
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="nav-dropdown-panel nav-dropdown-cities">
+          {CITIES_LIST.map((city) => (
+            <a href={`/${city.hubSlug}/`} class="dropdown-item">
+              <span>{city.cityName}</span>
+              <span class="dropdown-arrow">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a href="/#why-us" class="nav-link">ISA Standards</a>
+      <a href="/contact/" class={`nav-link ${currentPath === '/contact/' ? 'active' : ''}`}>Free Estimate</a>
+    </nav>
+
+    <!-- Mendez-Style Rounded Pill Phone CTA -->
+    <div class="header-cta">
+      <a href={telHref} class="call-cta-btn">
+        <span class="phone-icon-bubble" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
+          </svg>
+        </span>
+        <div class="cta-text-group">
+          <span class="cta-sub">24/7 FREE ESTIMATE</span>
+          <span class="cta-phone">{displayPhone}</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger Toggle -->
+    <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobile-menu-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-content container">
+      <a href="/" class="mobile-nav-link">Home</a>
+      <a href="/#services" class="mobile-nav-link">Tree Services</a>
+      <a href="/#service-area" class="mobile-nav-link">Service Areas (12 Cities)</a>
+      <a href="/tree-service-in-canoga-park/" class="mobile-nav-link">Canoga Park (Main Yard)</a>
+      <a href="/tree-service-in-sherman-oaks/" class="mobile-nav-link">Sherman Oaks</a>
+      <a href="/tree-service-in-northridge/" class="mobile-nav-link">Northridge</a>
+      <a href="/tree-service-in-woodland-hills/" class="mobile-nav-link">Woodland Hills</a>
+      <a href="/tree-service-in-porter-ranch/" class="mobile-nav-link">Porter Ranch</a>
+      <a href="/contact/" class="mobile-nav-link">Contact &amp; Free Estimate</a>
+      <a href={telHref} class="mobile-call-btn">
+        Call {displayPhone}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #ffffff;
+  box-shadow: 0 4px 20px -2px rgba(7, 35, 18, 0.09);
+  border-bottom: 1px solid #e2ece5;
+}
+
+.header-inner {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-image {
+  height: 74px;
+  width: 74px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand-text-lockup {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.brand-top {
+  color: var(--color-primary);
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+}
+
+.nav-link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  padding: 10px 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  background-color: var(--color-accent);
+  transition: width 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-dropdown-wrap {
+  position: relative;
+}
+
+.nav-dropdown-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 250px;
+  background: #ffffff;
+  border: 1px solid #dce6df;
+  border-radius: 12px;
+  padding: 0.55rem;
+  box-shadow: 0 16px 36px rgba(7, 35, 18, 0.14);
+  z-index: 110;
+}
+
+.nav-dropdown-cities {
+  min-width: 380px;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 6px;
+}
+
+.nav-dropdown-wrap:hover .nav-dropdown-panel,
+.nav-dropdown-wrap:focus-within .nav-dropdown-panel {
+  display: block;
+}
+
+.nav-dropdown-wrap:hover .nav-dropdown-cities,
+.nav-dropdown-wrap:focus-within .nav-dropdown-cities {
+  display: grid;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.dropdown-item:hover {
+  background-color: #eef7f0;
+  color: var(--color-primary);
+}
+
+.dropdown-arrow {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.header-cta {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.call-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: linear-gradient(135deg, var(--color-secondary), #0E5A2A);
+  color: #ffffff;
+  padding: 8px 18px 8px 11px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(14, 90, 42, 0.25);
+}
+
+.call-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(14, 90, 42, 0.38);
+  background: linear-gradient(135deg, var(--color-primary), #157a39);
+}
+
+.phone-icon-bubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+.cta-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.cta-sub {
+  font-size: 0.675rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #bef264;
+}
+
+.cta-phone {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mobile-toggle span {
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-text-heading);
+  border-radius: 2px;
+}
+
+.mobile-drawer {
+  display: none;
+  background-color: #ffffff;
+  border-top: 1px solid #e2ece5;
+  padding: 1.2rem 0;
+  box-shadow: 0 12px 20px -4px rgba(0, 0, 0, 0.12);
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+.mobile-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mobile-nav-link {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.mobile-call-btn {
+  display: block;
+  text-align: center;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1040px) {
+  .desktop-nav,
+  .header-cta {
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+  .logo-image {
+    height: 60px;
+    width: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-sub {
+    display: none;
+  }
+}
+</style>

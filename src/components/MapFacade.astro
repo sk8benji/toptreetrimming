@@ -1,0 +1,211 @@
+---
+import { BUSINESS_CONFIG, formatPhoneToTel } from '../data/business';
+
+interface Props {
+  heading: string;
+  phone?: string;
+  addressDisplay?: string;
+  serviceAreaNote?: string;
+  hasMapUrl?: string;
+  mapEmbedQueryUrl?: string;
+}
+
+const {
+  heading,
+  phone = BUSINESS_CONFIG.phone,
+  addressDisplay,
+  serviceAreaNote,
+  hasMapUrl = BUSINESS_CONFIG.hasMapUrl,
+  mapEmbedQueryUrl = BUSINESS_CONFIG.mapEmbedQueryUrl,
+} = Astro.props;
+
+const telHref = `tel:${formatPhoneToTel(phone)}`;
+---
+
+<section class="contact-map-section">
+  <div class="container contact-map-grid">
+    <div class="contact-map-info">
+      <span class="section-tag">Verified Local Dispatch</span>
+      <h2 class="contact-map-title">{heading}</h2>
+
+      <div class="contact-details-stack">
+        <div class="contact-detail-block">
+          <span class="detail-label">Direct Phone Line</span>
+          <a href={telHref} class="detail-phone">{phone}</a>
+        </div>
+
+        {addressDisplay ? (
+          <div class="contact-detail-block">
+            <span class="detail-label">Location Address</span>
+            <span class="detail-value">{addressDisplay}</span>
+          </div>
+        ) : (
+          <div class="contact-detail-block">
+            <span class="detail-label">Service Coverage Model</span>
+            <span class="detail-value">{serviceAreaNote || 'Mobile arborist crews dispatched across local residential and commercial neighborhoods.'}</span>
+          </div>
+        )}
+
+        <div class="contact-detail-block">
+          <span class="detail-label">Credentials &amp; Standards</span>
+          <span class="detail-value">ISA Certified Arborists &bull; OSHA &amp; ANSI Z133.1 &bull; Licensed, Bonded &amp; Insured</span>
+        </div>
+      </div>
+
+      <div class="contact-map-actions">
+        <a href="#estimate" class="btn-primary-green">Get a Free Written Quote</a>
+        <a href={hasMapUrl} target="_blank" rel="noopener noreferrer" class="map-external-link">
+          Open in Google Maps &nearr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Lightweight Click-to-Load Map Facade (0 KB third-party JS on initial render for LCP/INP) -->
+    <div class="map-facade-box" data-map-facade>
+      <div class="map-facade-placeholder">
+        <div class="map-pin-circle" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <h3>{BUSINESS_CONFIG.name}</h3>
+        <p>{addressDisplay || heading}</p>
+        <button
+          type="button"
+          class="btn-accent-lime"
+          data-load-map={mapEmbedQueryUrl}
+          data-map-title={`${BUSINESS_CONFIG.name} map for ${heading}`}
+        >
+          Load Interactive Google Map
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-map-section {
+  padding: 4.75rem 0;
+  background-color: #ffffff;
+  border-top: 1px solid #e2ece5;
+}
+
+.contact-map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.contact-map-title {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  margin-bottom: 1.5rem;
+}
+
+.contact-details-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.contact-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.detail-phone {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.detail-value {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--color-text-heading);
+}
+
+.contact-map-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.map-external-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.map-facade-box {
+  height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #c6d9cc;
+  background: radial-gradient(circle at 30% 20%, #136932 0%, #072312 100%);
+  box-shadow: 0 12px 30px rgba(7, 35, 18, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-facade-box :global(iframe) {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-facade-placeholder {
+  text-align: center;
+  color: #ffffff;
+  padding: 2rem;
+  max-width: 380px;
+}
+
+.map-pin-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: rgba(101, 184, 23, 0.22);
+  color: #bef264;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.map-facade-placeholder h3 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.map-facade-placeholder p {
+  font-size: 0.9rem;
+  color: #dce7df;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .contact-map-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-facade-box {
+    height: 300px;
+  }
+}
+</style>

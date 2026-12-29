@@ -1,0 +1,19 @@
+---
+import CityHubLayout from '../../layouts/CityHubLayout.astro';
+import { CITIES_LIST, type CityData } from '../../data/cities';
+
+export function getStaticPaths() {
+  return CITIES_LIST.map((city) => ({
+    params: { cityHub: city.hubSlug },
+    props: { city },
+  }));
+}
+
+interface Props {
+  city: CityData;
+}
+
+const { city } = Astro.props;
+---
+
+<CityHubLayout city={city} />

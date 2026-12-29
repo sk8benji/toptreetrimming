@@ -1,0 +1,214 @@
+---
+import { BUSINESS_CONFIG } from '../data/business';
+import { CITIES_LIST } from '../data/cities';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- Column 1: Brand & Canonical Saticoy NAP -->
+    <div class="footer-col-brand">
+      <a href="/" class="footer-logo-badge" aria-label="Top Tree Trimming Home">
+        <img
+          src="/images/logo.webp"
+          alt="Top Tree Trimming Los Angeles Logo"
+          width="110"
+          height="110"
+          class="footer-logo-img"
+          loading="lazy"
+        />
+      </a>
+      <p class="footer-about-text">
+        Servicing the San Fernando Valley and Los Angeles County since 1985. ISA Certified Arborists delivering licensed, bonded, and insured residential &amp; commercial tree care under OSHA and ANSI Z133.1 safety standards.
+      </p>
+      <div class="footer-nap-list">
+        <div>
+          <strong class="nap-label">Main Yard (Canoga Park):</strong><br />
+          <span>{BUSINESS_CONFIG.fullAddress}</span>
+        </div>
+        <div>
+          <strong class="nap-label">24/7 Dispatch &amp; Estimates:</strong><br />
+          <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="footer-phone-highlight">{BUSINESS_CONFIG.phone}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 2: Tree Services & Non-Commercial / Auxiliary Links (Silo SOP) -->
+    <div>
+      <h3 class="footer-title">Tree Care &amp; Resources</h3>
+      <ul class="footer-links-list">
+        <li><a href="/#tree-trimming">Tree Trimming &amp; Shaping</a></li>
+        <li><a href="/#tree-pruning">ISA Structural Tree Pruning</a></li>
+        <li><a href="/#tree-removal">Hazardous Tree Removal</a></li>
+        <li><a href="/#stump-grinding-and-removal">Stump Grinding &amp; Removal</a></li>
+        <li><a href="/#palm-emergency">Palm Tree Skinning &amp; 24/7 Storm</a></li>
+        <li><a href="/local/">Local Tree Care Guides (/local/)</a></li>
+        <li><a href="/about/">About Top Tree Trimming</a></li>
+        <li><a href="/contact/">Contact &amp; Free Estimate</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: All 12 Service Area Hubs (3-Click Rule) -->
+    <div>
+      <h3 class="footer-title">Service Area Hubs</h3>
+      <ul class="footer-cities-grid">
+        {CITIES_LIST.map((city) => (
+          <li>
+            <a href={`/${city.hubSlug}/`}>{city.cityName}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="footer-social-links">
+        <a href={BUSINESS_CONFIG.hasMapUrl} target="_blank" rel="noopener noreferrer">
+          Google Business Profile &nearr;
+        </a>
+        <a href={BUSINESS_CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer">
+          Official Facebook Page &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {new Date().getFullYear()} {BUSINESS_CONFIG.name}. All rights reserved.</p>
+    <p>ISA Certified Arborists &middot; Licensed, Bonded &amp; Insured &middot; Serving San Fernando Valley &amp; LA Since 1985</p>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  background-color: #051a0d;
+  color: #9eb3a5;
+  padding: 4.5rem 0 2rem;
+  border-top: 1px solid rgba(101, 184, 23, 0.2);
+  width: 100%;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr 1.2fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-logo-badge {
+  display: inline-flex;
+  background-color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.footer-logo-img {
+  height: 86px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-about-text {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #b4c6ba;
+  margin-bottom: 1.25rem;
+  max-width: 390px;
+}
+
+.footer-nap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  color: #e2ece5;
+}
+
+.nap-label {
+  color: #a3e635;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.footer-phone-highlight {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.footer-phone-highlight:hover {
+  color: #a3e635;
+}
+
+.footer-title {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.15rem;
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-links-list a,
+.footer-cities-grid a {
+  color: #b4c6ba;
+  font-size: 0.9rem;
+}
+
+.footer-links-list a:hover,
+.footer-cities-grid a:hover {
+  color: #a3e635;
+}
+
+.footer-cities-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.footer-social-links a {
+  color: #bef264;
+}
+
+.footer-social-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: #7c9484;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 920px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+</style>

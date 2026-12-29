@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUSINESS_CONFIG } from '../data/business';
+import { CITIES_LIST } from '../data/cities';
+---
+
+<BaseLayout
+  title="Page Not Found | Top Tree Trimming"
+  description="The page you requested could not be found. Explore Top Tree Trimming services and service areas across the San Fernando Valley and Los Angeles."
+  noindex={true}
+>
+  <section class="section-slate">
+    <div class="container" style="text-align: center; max-width: 780px;">
+      <span class="section-tag">404 &bull; Page Not Found</span>
+      <h1 style="font-size: 2.75rem; margin-bottom: 1rem;">Looking for Tree Service in Los Angeles?</h1>
+      <p style="font-size: 1.08rem; color: #475569; margin-bottom: 2rem;">
+        The link you followed may have moved. Use the shortcuts below or call our 24/7 dispatch line at <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} style="color: var(--color-primary); font-weight: 700;">{BUSINESS_CONFIG.phone}</a>.
+      </p>
+
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
+        <a href="/" class="btn-primary-green">Back to Homepage</a>
+        <a href="/contact/" class="btn-accent-lime">Request Free Estimate</a>
+        <a href="/local/" class="btn-secondary-white">Tree Care Guides</a>
+      </div>
+
+      <div class="location-cards-grid" style="text-align: left;">
+        {CITIES_LIST.map((city) => (
+          <a href={`/${city.hubSlug}/`} class="location-card-link">
+            <span class="location-dot"></span>
+            <span>Tree Service in {city.cityName}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

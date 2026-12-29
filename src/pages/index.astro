@@ -1,0 +1,611 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import MapFacade from '../components/MapFacade.astro';
+import { BUSINESS_CONFIG } from '../data/business';
+import { CORE_SERVICES, ADDITIONAL_SERVICES } from '../data/services';
+import { CITIES_LIST } from '../data/cities';
+
+const homeTitle = 'Tree Service San Fernando Valley, CA | Top Tree Trimming';
+const homeDescription =
+  'ISA Certified tree service in San Fernando Valley & LA since 1985. Tree trimming, pruning, removal, stump grinding & 24/7 response. Call (818) 390-9264.';
+
+const steps = [
+  {
+    number: '1',
+    title: 'Call or Request Online',
+    text: 'Contact our Canoga Park dispatch yard at (818) 390-9264 or send your ZIP code and tree details online for a prompt callback.',
+  },
+  {
+    number: '2',
+    title: 'On-Site Arborist Inspection',
+    text: 'An experienced estimator inspects trunk flare health, canopy clearance, drop zones, gate access, and municipal protected-tree rules.',
+  },
+  {
+    number: '3',
+    title: 'Written Scope Before Work',
+    text: 'We explain whether trimming, structural pruning, or sectional removal fits your tree and provide a clear written scope on site.',
+  },
+  {
+    number: '4',
+    title: 'Safe Rigging & Clean Haul-Away',
+    text: 'Crews work under OSHA and ANSI Z133.1 standards, lower limbs cleanly on ropes, chip all brush, and leave your yard spotless.',
+  },
+];
+
+const technicalProblems = [
+  {
+    problem: 'Wind-Heavy Canopies Catching Santa Ana Gusts',
+    detail:
+      'Dense, unthinned pine, eucalyptus, elm, and pepper crowns act like sails in 50+ mph valley gusts. Selective crown thinning reduces lever force before limbs split.',
+  },
+  {
+    problem: 'Branches Scraping Roof Shingles, Tiles & Solar Panels',
+    detail:
+      'Overhanging limbs abrade roof surfaces, drop combustible leaf litter, and give rodents direct attic access. Directional reduction cuts restore safe clearance.',
+  },
+  {
+    problem: 'Deadwood & Co-Dominant Split Trunks',
+    detail:
+      'Brittle interior deadwood and tight V-shaped bark inclusions fail suddenly under wind or rain weight. ISA structural pruning removes defects cleanly.',
+  },
+  {
+    problem: 'Hazardous or Storm-Damaged Leaning Trees',
+    detail:
+      'Heaving root plates, hollow basal decay, or storm-split trunks near homes require controlled rope-rigged sectional tree removal—available 24/7.',
+  },
+  {
+    problem: 'Dry Fan Palm Thatch Skirts & Heavy Seed Pods',
+    detail:
+      'Dead Washingtonia and Queen palm skirts harbor pests and pose severe ember-fire hazards, while seed pods stain pool decks and sprout across beds.',
+  },
+  {
+    problem: 'Leftover Stumps & Buckling Surface Roots',
+    detail:
+      'Old cut stumps push thorny suckers, attract wood-boring insects, and block new sod or ADU slabs until ground 6 to 12 inches below soil grade.',
+  },
+];
+
+const mythRows = [
+  {
+    myth: '“Topping a tall tree makes it safer in high winds.”',
+    reality:
+      'Tree topping starves root systems, leaves open decay wounds, and triggers clusters of weakly attached watersprouts that snap far more easily in future Santa Ana gusts.',
+  },
+  {
+    myth: '“Tree trimming and structural pruning are the exact same cut.”',
+    reality:
+      'Trimming manages exterior clearance and canopy shape, whereas ISA pruning targets biological health, deadwood removal, and scaffold structural integrity.',
+  },
+  {
+    myth: '“Fresh pruning cuts should be coated with black tar or house paint.”',
+    reality:
+      'Wound paints trap moisture and accelerate internal wood decay. Proper three-point cuts just outside the branch collar allow natural callus closure.',
+  },
+  {
+    myth: '“Climbing spikes are fine to use when trimming living shade trees.”',
+    reality:
+      'Spikes puncture living cambium bark and spread vascular pathogens. ANSI Z133.1 reserves spurs strictly for tree removals or emergency rescues—never routine pruning.',
+  },
+];
+
+const homeFaqs = [
+  {
+    q: 'Which cities and ZIP codes does Top Tree Trimming serve?',
+    a: 'From our main yard at 21125 Saticoy St in Canoga Park (91304) and local crews across the region, we serve Canoga Park, Woodland Hills, Northridge, Porter Ranch, Granada Hills, North Hills, Sherman Oaks, Sylmar, Burbank, Pasadena, Baldwin Park, and San Dimas.',
+  },
+  {
+    q: 'How quickly can an arborist arrive for an estimate or emergency?',
+    a: 'Routine free on-site estimates are scheduled in clear appointment windows based on your city and crew routing. For 24/7 storm emergencies—such as fallen trees on roofs or blocked driveways—arrival depends on active storm severity, traffic, and property access.',
+  },
+  {
+    q: 'Do you offer free written estimates and 24/7 emergency tree service?',
+    a: 'Yes. We provide free on-site evaluations for residential, HOA, and commercial tree trimming, structural pruning, removals, palm skinning, and stump grinding, plus 24/7 emergency response at (818) 390-9264.',
+  },
+  {
+    q: 'When is a city permit required for tree pruning or tree removal?',
+    a: 'Permit rules depend on municipality and tree species. Native Coast Live Oak, Valley Oak, Engelmann Oak, California Sycamore, Southern California Black Walnut, Pasadena specimen trees, and public street parkway trees frequently require city approval prior to major cutting.',
+  },
+];
+
+const allServedZips = Array.from(
+  new Set(CITIES_LIST.flatMap((c) => c.zipCodes))
+).slice(0, 24);
+
+const homeSchemaGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${BUSINESS_CONFIG.siteUrl}/#organization`,
+    name: BUSINESS_CONFIG.name,
+    url: `${BUSINESS_CONFIG.siteUrl}/`,
+    foundingDate: BUSINESS_CONFIG.foundedYear,
+    logo: { '@id': `${BUSINESS_CONFIG.siteUrl}/#logo` },
+    sameAs: [BUSINESS_CONFIG.facebookUrl, BUSINESS_CONFIG.hasMapUrl],
+  },
+  {
+    '@type': 'Service',
+    '@id': `${BUSINESS_CONFIG.siteUrl}/#main-service`,
+    name: 'Tree Trimming, Pruning, Removal & Stump Grinding in San Fernando Valley',
+    serviceType: 'Residential and Commercial Tree Service',
+    provider: { '@id': BUSINESS_CONFIG.canonicalId },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'San Fernando Valley and Los Angeles County, California',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Top Tree Trimming Services',
+      itemListElement: [
+        ...CORE_SERVICES.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.name,
+            description: s.shortDescription,
+          },
+        })),
+        ...ADDITIONAL_SERVICES.map((extra) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: extra.name,
+            description: extra.shortDescription,
+          },
+        })),
+      ],
+    },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${BUSINESS_CONFIG.siteUrl}/#webpage`,
+    url: `${BUSINESS_CONFIG.siteUrl}/`,
+    name: homeTitle,
+    description: homeDescription,
+    isPartOf: { '@id': BUSINESS_CONFIG.websiteId },
+    mainEntity: { '@id': `${BUSINESS_CONFIG.siteUrl}/#main-service` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${BUSINESS_CONFIG.siteUrl}/#breadcrumbs`,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${BUSINESS_CONFIG.siteUrl}/`,
+      },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${BUSINESS_CONFIG.siteUrl}/#faq`,
+    mainEntity: homeFaqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={homeTitle}
+  description={homeDescription}
+  canonicalPath="/"
+  schemaGraph={homeSchemaGraph}
+>
+  <!-- 1. Hero Section (Mendez Model with Eager High-Priority LCP Image + Right Form) -->
+  <section class="hero-section" id="estimate">
+    <div class="hero-bg-media">
+      <img
+        src="/images/hero-tree-service.webp"
+        alt="Top Tree Trimming ISA certified arborist crew working in the San Fernando Valley, CA"
+        width="1360"
+        height="765"
+        class="hero-bg-img"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content-grid">
+      <div>
+        <div class="hero-badge-pill">
+          <span class="live-dot"></span>
+          <span>Servicing San Fernando Valley Since 1985 &bull; 24/7 Emergency</span>
+        </div>
+
+        <h1 class="hero-main-title">
+          Tree Service in <span>San Fernando Valley, CA</span> | Top Tree Trimming
+        </h1>
+
+        <p class="hero-sub-text">
+          Top Tree Trimming delivers ISA-guided tree trimming, structural tree pruning, controlled hazardous tree removal, palm skinning, and below-grade stump grinding for homes, HOAs, and commercial sites across Los Angeles County. Dispatched from 21125 Saticoy St in Canoga Park via US-101, I-405, CA-118, and I-210. Call (818) 390-9264 for a free on-site inspection.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="btn-accent-lime">
+            Call {BUSINESS_CONFIG.phone}
+          </a>
+          <a href="#services" class="btn-secondary-white">
+            View Our Tree Services
+          </a>
+        </div>
+
+        <div class="hero-credentials-strip">
+          <span class="credential-glass-pill">
+            <span class="credential-check">✓</span> ISA Certified Arborists
+          </span>
+          <span class="credential-glass-pill">
+            <span class="credential-check">✓</span> Licensed, Bonded &amp; Insured
+          </span>
+          <span class="credential-glass-pill">
+            <span class="credential-check">✓</span> OSHA &amp; ANSI Z133.1 Safety
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <EstimateForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Trust Bar / Strip (Verified Facts Only) -->
+  <div class="trust-strip">
+    <div class="container trust-strip-inner">
+      <div class="trust-item">
+        <span class="trust-check-dot">✓</span>
+        <span>Serving SFV Since 1985</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-check-dot">✓</span>
+        <span>ISA Certified Arborists</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-check-dot">✓</span>
+        <span>OSHA &amp; ANSI Z133.1 Compliant</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-check-dot">✓</span>
+        <span>Free Written On-Site Estimates</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-check-dot">✓</span>
+        <span>24/7 Emergency Storm Response</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Specialized Tree Services Section (Mendez Card Grid Model) -->
+  <section class="section-slate" id="services">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">San Fernando Valley &amp; LA Arborists</span>
+        <h2 class="section-main-title">Specialized Tree Care Services</h2>
+        <div class="section-divider"></div>
+        <p class="section-description">
+          Residential and commercial arboriculture executed with spikeless live-tree climbing, rated rope rigging, commercial brush chippers, and full debris haul-away.
+        </p>
+      </div>
+
+      <!-- 4 Core Pillar Services -->
+      <div class="services-grid-4" style="margin-bottom: 1.75rem;">
+        {CORE_SERVICES.map((service) => (
+          <article class="service-card-item" id={service.key}>
+            <div class="service-card-img-wrapper">
+              <img
+                src={service.image}
+                alt={service.imageAlt}
+                width="480"
+                height="360"
+                class="service-card-img"
+                loading="lazy"
+              />
+              <span class="service-card-badge">{service.badge}</span>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">{service.name}</h3>
+              <p class="service-card-text">{service.shortDescription}</p>
+              <ul class="service-card-features">
+                {service.cardBullets.map((bp) => (
+                  <li>
+                    <span class="feature-check">✓</span>
+                    <span>{bp}</span>
+                  </li>
+                ))}
+              </ul>
+              <a href="#estimate" class="service-card-btn">
+                Free {service.shortName} Estimate &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- 2 Additional Core Offerings (Palm Skinning & 24/7 Emergency) -->
+      <div id="palm-emergency" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.65rem;">
+        {ADDITIONAL_SERVICES.map((extra) => (
+          <article class="service-card-item">
+            <div class="service-card-img-wrapper">
+              <img
+                src={extra.image}
+                alt={extra.imageAlt}
+                width="480"
+                height="360"
+                class="service-card-img"
+                loading="lazy"
+              />
+              <span class="service-card-badge">{extra.badge}</span>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">{extra.name}</h3>
+              <p class="service-card-text">{extra.shortDescription}</p>
+              <ul class="service-card-features">
+                {extra.bulletPoints.map((bp) => (
+                  <li>
+                    <span class="feature-check">✓</span>
+                    <span>{bp}</span>
+                  </li>
+                ))}
+              </ul>
+              <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="service-card-btn">
+                Call {BUSINESS_CONFIG.phone}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. "The Standard Others Aim For" (Mendez 2-Col Composite Photo Mosaic + Verified Credentials) -->
+  <section class="section" id="why-us">
+    <div class="container standard-grid">
+      <div class="standard-images-composite">
+        <div class="composite-img-large">
+          <img
+            src="/images/crew-arborist-inspection.webp"
+            alt="ISA Certified Arborist inspecting tree trunk flare and structural health"
+            width="480"
+            height="360"
+            loading="lazy"
+          />
+        </div>
+        <div class="composite-img-col">
+          <div class="composite-img-small">
+            <img
+              src="/images/service-tree-pruning.webp"
+              alt="Precision branch-collar pruning cut with arborist rigging"
+              width="480"
+              height="360"
+              loading="lazy"
+            />
+          </div>
+          <div class="composite-img-small">
+            <img
+              src="/images/service-palm-skinning.webp"
+              alt="Cleanly skinned California fan palm trees in Los Angeles"
+              width="480"
+              height="360"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="standard-content">
+        <span class="section-tag">Why Homeowners Choose Top Tree Trimming</span>
+        <h2>Arborist Standards <em>Built Since 1985</em></h2>
+        <p class="standard-intro">
+          Improper tree cutting permanently weakens branch unions and lowers property value. With over 25 years of hands-on arboriculture across the San Fernando Valley, our team protects both your trees and the structures beneath them.
+        </p>
+
+        <div class="standard-bullets">
+          <div class="bullet-item">
+            <div class="bullet-icon-box">1</div>
+            <div>
+              <h3 class="bullet-title">ISA Certified Arborists &amp; Spikeless Live-Tree Care</h3>
+              <p class="bullet-desc">
+                We evaluate species biology, dormancy cycles, and branch collars—never topping live shade trees or puncturing healthy bark with climbing spurs.
+              </p>
+            </div>
+          </div>
+
+          <div class="bullet-item">
+            <div class="bullet-icon-box">2</div>
+            <div>
+              <h3 class="bullet-title">OSHA &amp; ANSI Z133.1 Rigging Safety</h3>
+              <p class="bullet-desc">
+                Heavy wood over roofs, pools, glass walls, and fences is lowered smoothly on friction bollards and high-strength arborist ropes.
+              </p>
+            </div>
+          </div>
+
+          <div class="bullet-item">
+            <div class="bullet-icon-box">3</div>
+            <div>
+              <h3 class="bullet-title">Licensed, Bonded &amp; Insured Local Fleet</h3>
+              <p class="bullet-desc">
+                From aerial bucket lifts to 36-inch-gate backyard stump grinders and drum chippers, our crew completes the work and hauls away all green waste.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-badges-row">
+          <span class="trust-badge-pill">✓ Licensed, Bonded &amp; Insured</span>
+          <span class="trust-badge-pill">✓ ISA Certified Arborists</span>
+          <span class="trust-badge-pill">✓ ANSI Z133.1 &amp; OSHA Compliant</span>
+          <a href="/about/" class="trust-badge-pill" style="color: var(--color-primary); border-color: var(--color-primary);">
+            About Our Team &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Technical Tree Problems We Solve + Common Tree Care Myths (Silo 12-Element SOP) -->
+  <section class="section-slate">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Field Diagnostics</span>
+        <h2 class="section-main-title">Tree Hazards and Property Problems We Solve</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="services-grid-3" style="margin-bottom: 4rem;">
+        {technicalProblems.map((tp) => (
+          <div class="info-highlight-box">
+            <h3>{tp.problem}</h3>
+            <p style="font-size: 0.92rem; color: #475569; line-height: 1.6;">{tp.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="section-header-center">
+        <span class="section-tag">Arboricultural Science vs. Bad Habits</span>
+        <h2 class="section-main-title">Common Tree Care Myths Debunked</h2>
+      </div>
+
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Common False Narrative</th>
+              <th class="th-accent">ISA &amp; ANSI Z133.1 Field Reality</th>
+            </tr>
+          </thead>
+          <tbody>
+            {mythRows.map((row) => (
+              <tr>
+                <td class="td-strong">{row.myth}</td>
+                <td>{row.reality}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How It Works (4-Step Process) -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Clear Step-by-Step Workflow</span>
+        <h2 class="section-main-title">How Our Tree Service Process Works</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="steps-grid-4">
+        {steps.map((step) => (
+          <div class="step-card-item">
+            <div class="step-number-circle">{step.number}</div>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-text">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Service Areas Coverage (Mendez Gradient + Clickable City Hub Chips + Real ZIPs) -->
+  <section class="areas-section" id="service-area">
+    <div class="container">
+      <div class="areas-header">
+        <h2>San Fernando Valley &amp; Los Angeles Service Areas</h2>
+        <p>
+          Dispatched from our main Canoga Park yard at 21125 Saticoy St (91304) and local field teams across the San Fernando Valley and San Gabriel Valley via US-101, I-405, CA-118, CA-134, I-5, and I-210.
+        </p>
+      </div>
+
+      <div class="cities-chips-grid" style="margin-bottom: 2rem;">
+        {CITIES_LIST.map((city) => (
+          <a href={`/${city.hubSlug}/`} class="city-chip">
+            <span class="city-chip-dot"></span>
+            <span>{city.cityName}, CA</span>
+          </a>
+        ))}
+      </div>
+
+      <p style="font-size: 0.85rem; color: #cbd5e1; max-width: 880px; margin: 0 auto;">
+        <strong>Primary ZIP Codes Served:</strong> {allServedZips.join(', ')} &mdash; plus surrounding Los Angeles County residential and commercial corridors.
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. Homeowner Tree Care Guides Preview (/local/ Silo Link Distribution) -->
+  <section class="section-slate">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Practical Arborist Education</span>
+        <h2 class="section-main-title">Southern California Tree Care Guides</h2>
+        <p class="section-description">
+          Explore our technical homeowner guides covering pruning vs. trimming, seasonal timing, and tree removal cost variables.
+        </p>
+      </div>
+
+      <div class="location-cards-grid">
+        <a href="/local/tree-pruning-vs-trimming-guide/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>Tree Pruning vs. Trimming Guide</span>
+        </a>
+        <a href="/local/best-time-to-prune-trees/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>Best Time to Prune Trees in California</span>
+        </a>
+        <a href="/local/what-is-pruning-a-tree/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>What Is Pruning a Tree? Arborist Basics</span>
+        </a>
+        <a href="/local/tree-removal-cost-breakdown-standards/" class="location-card-link">
+          <span class="location-dot"></span>
+          <span>Tree Removal Cost Breakdown &amp; Standards</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Frequently Asked Questions (Visible = FAQPage Schema) -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Direct Answers</span>
+        <h2 class="section-main-title">Frequently Asked Questions About Our Tree Service</h2>
+        <div class="section-divider"></div>
+      </div>
+      <FaqAccordion faqs={homeFaqs} />
+    </div>
+  </section>
+
+  <!-- 10. Canonical Main Yard & Click-to-Load Map Facade -->
+  <MapFacade
+    heading="Top Tree Trimming — Main Dispatch Yard (Canoga Park)"
+    phone={BUSINESS_CONFIG.phone}
+    addressDisplay={BUSINESS_CONFIG.fullAddress}
+    hasMapUrl={BUSINESS_CONFIG.hasMapUrl}
+    mapEmbedQueryUrl={BUSINESS_CONFIG.mapEmbedQueryUrl}
+  />
+
+  <!-- 11. Final Pre-Footer Conversion Banner -->
+  <section class="pre-footer-cta">
+    <div class="container cta-banner-box">
+      <h2>Schedule Your Free On-Site Tree Estimate</h2>
+      <p>
+        Whether you need seasonal canopy trimming, ISA deadwood pruning, stump grinding, or 24/7 emergency fallen-tree dispatch, Top Tree Trimming is ready to help across the San Fernando Valley and Los Angeles County.
+      </p>
+      <div class="cta-banner-buttons">
+        <a href="#estimate" class="btn-accent-lime">Request Free Estimate</a>
+        <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="btn-secondary-white">
+          Call {BUSINESS_CONFIG.phone}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

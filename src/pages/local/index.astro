@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import { BUSINESS_CONFIG } from '../../data/business';
+
+const allArticles = (await getCollection('local')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+// Group guides by arboricultural silo per PROMPT-ANTIGRAVITY.md & topical_relevance_skill.md
+const pruningSiloArticles = allArticles.filter(
+  (a) =>
+    a.data.slug.includes('prun') ||
+    a.data.slug.includes('trim')
+);
+const removalAndOtherArticles = allArticles.filter(
+  (a) =>
+    !a.data.slug.includes('prun') &&
+    !a.data.slug.includes('trim')
+);
+
+const title = 'Southern California Tree Care Guides | Top Tree Trimming';
+const description =
+  'Practical arborist guides from Top Tree Trimming: tree pruning vs. trimming, seasonal pruning schedules, and tree removal cost factors in Los Angeles County.';
+const canonicalUrl = `${BUSINESS_CONFIG.siteUrl}/local/`;
+
+const guidesSchema: Record<string, unknown>[] = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': BUSINESS_CONFIG.websiteId },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: allArticles.map((art, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${BUSINESS_CONFIG.siteUrl}/local/${art.data.slug}/`,
+        name: art.data.title,
+      })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumbs`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BUSINESS_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tree Care Guides', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/local/"
+  schemaGraph={guidesSchema}
+>
+  <section class="pre-footer-cta" style="padding: 3.75rem 0;">
+    <div class="container cta-banner-box">
+      <span class="hero-badge-pill">ISA Arborist Knowledge Hub</span>
+      <h1 style="font-size: clamp(2.2rem, 3.8vw, 3rem); color: #ffffff; margin-bottom: 0.75rem;">
+        San Fernando Valley &amp; LA Tree Care Guides
+      </h1>
+      <p style="margin-bottom: 0;">
+        Field-tested arborist guides grouped by service silo to help Los Angeles homeowners make informed decisions on pruning, canopy trimming, and hazardous tree removal.
+      </p>
+    </div>
+  </section>
+
+  <nav aria-label="Breadcrumbs" class="breadcrumbs-bar">
+    <div class="container">
+      <ol class="breadcrumbs-list">
+        <li><a href="/">Home</a></li>
+        <li class="breadcrumbs-sep" aria-hidden="true">&gt;</li>
+        <li class="breadcrumbs-current" aria-current="page">Tree Care Guides</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Silo 1: Tree Pruning & Canopy Trimming Guides -->
+  {pruningSiloArticles.length > 0 && (
+    <section class="section-slate">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Silo 1 &bull; Canopy Health &amp; Structure</span>
+          <h2 class="section-main-title">Tree Pruning &amp; Trimming Guides</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="services-grid-3">
+          {pruningSiloArticles.map((art) => (
+            <article class="service-card-item">
+              <div class="service-card-body">
+                <span class="section-tag" style="font-size: 0.75rem;">
+                  Published {art.data.date.toISOString().slice(0, 10)}
+                </span>
+                <h3 class="service-card-title">
+                  <a href={`/local/${art.data.slug}/`}>{art.data.title}</a>
+                </h3>
+                <p class="service-card-text">{art.data.description}</p>
+                <a href={`/local/${art.data.slug}/`} class="service-card-btn">
+                  Read Full Guide &rarr;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Silo 2: Tree Removal, Cost Standards & Additional Guides -->
+  {removalAndOtherArticles.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Silo 2 &bull; Rigging, Safety &amp; Project Scope</span>
+          <h2 class="section-main-title">Tree Removal Standards &amp; Local Guides</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="services-grid-3">
+          {removalAndOtherArticles.map((art) => (
+            <article class="service-card-item">
+              <div class="service-card-body">
+                <span class="section-tag" style="font-size: 0.75rem;">
+                  Published {art.data.date.toISOString().slice(0, 10)}
+                </span>
+                <h3 class="service-card-title">
+                  <a href={`/local/${art.data.slug}/`}>{art.data.title}</a>
+                </h3>
+                <p class="service-card-text">{art.data.description}</p>
+                <a href={`/local/${art.data.slug}/`} class="service-card-btn">
+                  Read Full Guide &rarr;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-slate" id="estimate">
+    <div class="container" style="max-width: 680px;">
+      <EstimateForm
+        title="Have Questions About Your Trees?"
+        subtitle="Request a free on-site arborist inspection anywhere in the San Fernando Valley or Los Angeles County"
+      />
+    </div>
+  </section>
+</BaseLayout>

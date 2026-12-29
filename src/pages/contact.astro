@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import MapFacade from '../components/MapFacade.astro';
+import { BUSINESS_CONFIG } from '../data/business';
+import { CITIES_LIST } from '../data/cities';
+
+const title = 'Contact Top Tree Trimming | Free Estimate (818) 390-9264';
+const description =
+  'Contact Top Tree Trimming at 21125 Saticoy St, Canoga Park, CA 91304 or call (818) 390-9264 for a free tree estimate & 24/7 emergency dispatch across LA.';
+const canonicalUrl = `${BUSINESS_CONFIG.siteUrl}/contact/`;
+
+const contactSchemaGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'ContactPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': BUSINESS_CONFIG.websiteId },
+    mainEntity: { '@id': BUSINESS_CONFIG.canonicalId },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumbs`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BUSINESS_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Contact & Free Estimate', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/contact/"
+  schemaGraph={contactSchemaGraph}
+>
+  <!-- Contact Header Banner (Mendez Contact Model) -->
+  <section class="contact-hero">
+    <div class="container">
+      <span class="contact-tag-light">Get In Touch &bull; 24/7 Emergency Available</span>
+      <h1 class="contact-hero-title">Contact Top Tree Trimming</h1>
+      <p class="contact-hero-subtitle">
+        Need a free on-site arborist estimate for tree trimming, pruning, removal, or stump grinding—or urgent storm-damage dispatch? Reach our local team directly.
+      </p>
+    </div>
+  </section>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumbs" class="breadcrumbs-bar">
+    <div class="container">
+      <ol class="breadcrumbs-list">
+        <li><a href="/">Home</a></li>
+        <li class="breadcrumbs-sep" aria-hidden="true">&gt;</li>
+        <li class="breadcrumbs-current" aria-current="page">Contact &amp; Free Estimate</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Main Split Contact Section (Mendez Contact Model) -->
+  <section class="section-slate" id="estimate">
+    <div class="container contact-grid">
+      <div class="contact-info-cards">
+        <div class="info-card highlight-call">
+          <div class="info-icon-circle">📞</div>
+          <div>
+            <h3>Direct Dispatch &amp; Free Estimates</h3>
+            <p>Speak directly with our San Fernando Valley tree care coordinator:</p>
+            <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="phone-link-big">
+              {BUSINESS_CONFIG.phone}
+            </a>
+            <span class="availability-pill">24/7 Emergency Tree Service Available</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon-circle">📍</div>
+          <div>
+            <h3>Main Dispatch Yard (Canoga Park)</h3>
+            <p style="font-weight: 600; color: var(--color-text-heading); margin-bottom: 0.35rem;">
+              {BUSINESS_CONFIG.fullAddress}
+            </p>
+            <p>
+              Serving residential, HOA, and commercial properties across the San Fernando Valley and Los Angeles County since 1985.
+            </p>
+            <div class="cities-mini-list">
+              {CITIES_LIST.map((c) => (
+                <a href={`/${c.hubSlug}/`} class="city-tag">{c.cityName}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon-circle">🛡️</div>
+          <div>
+            <h3>ISA &amp; ANSI Z133.1 Standards</h3>
+            <p>
+              ISA Certified Arborists &bull; Licensed, Bonded &amp; Insured &bull; OSHA &amp; ANSI Z133.1 rigging and electrical clearance compliance.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <EstimateForm
+          title="Request Your Free On-Site Quote"
+          subtitle="Tell us your city/ZIP and tree service needed for a prompt callback"
+        />
+      </div>
+    </div>
+  </section>
+
+  <MapFacade
+    heading="Main Office & Dispatch Yard — 21125 Saticoy St, Canoga Park"
+    phone={BUSINESS_CONFIG.phone}
+    addressDisplay={BUSINESS_CONFIG.fullAddress}
+    hasMapUrl={BUSINESS_CONFIG.hasMapUrl}
+    mapEmbedQueryUrl={BUSINESS_CONFIG.mapEmbedQueryUrl}
+  />
+</BaseLayout>
+
+<style>
+.contact-hero {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+  color: #ffffff;
+  padding: 4.25rem 0 3.75rem;
+  text-align: center;
+}
+
+.contact-tag-light {
+  color: #bef264;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.contact-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 4vw, 3.25rem);
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.contact-hero-subtitle {
+  font-size: 1.1rem;
+  color: #dce7df;
+  max-width: 660px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.25rem;
+  align-items: start;
+}
+
+.contact-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.info-card {
+  background-color: #ffffff;
+  border: 1px solid #dce6df;
+  border-radius: 14px;
+  padding: 1.65rem;
+  display: flex;
+  gap: 1.15rem;
+  align-items: flex-start;
+  box-shadow: 0 4px 8px rgba(7, 35, 18, 0.04);
+}
+
+.highlight-call {
+  border-left: 5px solid var(--color-primary);
+}
+
+.info-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #eef5f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.info-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.info-card p {
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.55;
+  margin-bottom: 0.5rem;
+}
+
+.phone-link-big {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.availability-pill {
+  display: inline-block;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+.cities-mini-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.75rem;
+}
+
+.city-tag {
+  background-color: #f3f7f4;
+  border: 1px solid #d5e2d9;
+  color: var(--color-text-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.city-tag:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
