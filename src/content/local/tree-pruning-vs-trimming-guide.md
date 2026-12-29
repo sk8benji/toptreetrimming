@@ -8,7 +8,7 @@ description: "Learn the technical difference between structural tree pruning and
 <p>Property owners often use the words "tree trimming" and "tree pruning" interchangeably, yet in professional arboriculture they serve two distinct goals. Knowing which service your trees actually need keeps canopies structurally sound through Santa Ana windstorms while maintaining clean clearance over roofs, solar arrays, and walkways.</p>
 
 <h2>What Is Tree Pruning? (Health, Structure &amp; Defect Removal)</h2>
-<p>Tree pruning is a targeted biological and structural procedure guided by ISA Certified Arborists. Rather than focusing purely on exterior shape, pruning works inside the scaffold architecture of the tree to improve longevity and wind resistance:</p>
+<p>Tree pruning is a targeted biological and structural procedure guided by experienced tree care crews. Rather than focusing purely on exterior shape, pruning works inside the scaffold architecture of the tree to improve longevity and wind resistance:</p>
 <ul>
   <li><strong>Crown Cleaning (Deadwooding):</strong> Excising dead, dying, diseased, or broken interior branches before they drop unexpectedly.</li>
   <li><strong>Structural Subordination:</strong> Reducing competing V-shaped co-dominant stems with included bark so one strong central trunk leads the canopy.</li>
@@ -55,4 +55,4 @@ description: "Learn the technical difference between structural tree pruning and
 </table>
 
 <h2>Why Both Require Proper Branch-Collar Cuts</h2>
-<p>Whether trimming for roof clearance or pruning out deadwood, every cut on a woody tree must stop just outside the swollen branch collar—never flush against the trunk and never chopped arbitrarily mid-limb ("topping"). Our ISA-guided crews inspect your trees on site across the San Fernando Valley to recommend the exact combination of pruning and trimming your landscape needs.</p>
+<p>Whether trimming for roof clearance or pruning out deadwood, every cut on a woody tree must stop just outside the swollen branch collar—never flush against the trunk and never chopped arbitrarily mid-limb ("topping"). Our our crews inspect your trees on site across the San Fernando Valley to recommend the exact combination of pruning and trimming your landscape needs.</p>

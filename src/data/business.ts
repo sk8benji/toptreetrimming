@@ -1,8 +1,8 @@
 // Verified business configuration for Top Tree Trimming (toptreetrimming.com).
 // HARD RULES (PROMPT-ANTIGRAVITY.md):
 // - Canonical NAP is 21125 Saticoy St, Canoga Park, CA 91304 — NEVER use 8533 Columbus Ave, North Hills.
-// - Maintain only existing verified claims: Since 1985, 25+ years experience, ISA Certified Arborists,
-//   Licensed / Bonded / Insured, OSHA & ANSI Z133.1 safety compliance, 24/7 emergency service, free estimates.
+// - Claims softened 2026-12-29 pending Abraham verification: no ISA Certified, no founding year,
+//   no 24/7; licensed/insured only as "Licensed & Insured Crews Available on Request".
 // - Do NOT invent license numbers, customer reviews, star counts, or fixed prices.
 
 export const BUSINESS_CONFIG = {
@@ -13,8 +13,7 @@ export const BUSINESS_CONFIG = {
   domain: 'toptreetrimming.com',
   canonicalId: 'https://toptreetrimming.com/#localbusiness',
   websiteId: 'https://toptreetrimming.com/#website',
-  foundedYear: '1985',
-  yearsExperienceLabel: '25+ Years of Arborist Experience (Serving SFV Since 1985)',
+  yearsExperienceLabel: 'Tree Care Experience in the San Fernando Valley',
 
   // Canonical Main GBP (Canoga Park / Saticoy)
   phone: '(818) 390-9264',
@@ -40,15 +39,15 @@ export const BUSINESS_CONFIG = {
   facebookUrl: 'https://www.facebook.com/109631287535700',
 
   // Service availability (TODO: confirm exact office hours with Abraham before adding openingHoursSpecification)
-  availabilityLabel: '24/7 Emergency Tree Response • Free On-Site Estimates',
+  availabilityLabel: 'Emergency Tree Response • Free On-Site Estimates',
 
   // Verified credentials only — do not add license numbers
   credentials: [
-    'Servicing San Fernando Valley Since 1985',
-    'ISA Certified Arborists',
+    'Servicing the San Fernando Valley',
+    'experienced tree care crews',
     'OSHA & ANSI Z133.1 Safety Standards',
-    'Licensed, Bonded & Insured',
-    '24/7 Emergency Tree Service',
+    'Licensed & Insured Crews Available on Request',
+    'Emergency Tree Service',
     'Free Written On-Site Estimates',
   ],
 
@@ -66,7 +65,7 @@ export const BUSINESS_CONFIG = {
 
   // Tracking placeholders — DO NOT invent IDs. Replace once Abraham confirms live IDs.
   tracking: {
-    gtmId: '',       // TODO: Set real GTM-XXXXXXX when confirmed by Abraham
+    gtmId: 'GTM-T68Q86W', // Provided by Abraham 2026-12-29
     ga4Id: '',       // TODO: Set real G-XXXXXXXXXX when confirmed by Abraham
     metaPixelId: '', // TODO: Set real Meta Pixel ID when confirmed by Abraham
     turnstileSiteKey: '', // TODO: Set Cloudflare Turnstile Site Key when provided by Abraham

@@ -38,7 +38,6 @@ const canonicalLocalBusiness: Record<string, unknown> = {
   name: BUSINESS_CONFIG.name,
   url: `${BUSINESS_CONFIG.siteUrl}/`,
   telephone: BUSINESS_CONFIG.phoneE164,
-  foundingDate: BUSINESS_CONFIG.foundedYear,
   logo: {
     '@type': 'ImageObject',
     '@id': `${BUSINESS_CONFIG.siteUrl}/#logo`,
@@ -69,8 +68,8 @@ const canonicalLocalBusiness: Record<string, unknown> = {
     'Tree Removal',
     'Stump Grinding and Removal',
     'Palm Tree Skinning',
-    '24/7 Emergency Tree Service',
-    'ISA Arboriculture',
+    'Emergency Tree Service',
+    'Arboriculture',
     'ANSI Z133.1 Tree Care Safety',
   ],
   areaServed: [
@@ -163,7 +162,13 @@ const { gtmId, ga4Id, metaPixelId, turnstileSiteKey } = BUSINESS_CONFIG.tracking
 
     {/* TODO: GTM / GA4 / Meta Pixel — only render when Abraham sets verified IDs in src/data/business.ts */}
     {gtmId && (
-      <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
+      <script is:inline define:vars={{ gtmId }}>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',gtmId);
+      </script>
     )}
     {ga4Id && (
       <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
@@ -185,6 +190,9 @@ const { gtmId, ga4Id, metaPixelId, turnstileSiteKey } = BUSINESS_CONFIG.tracking
     <slot name="head" />
   </head>
   <body>
+    {gtmId && (
+      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    )}
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Top Announcement Bar (Mendez Model) -->
@@ -192,10 +200,10 @@ const { gtmId, ga4Id, metaPixelId, turnstileSiteKey } = BUSINESS_CONFIG.tracking
       <div class="top-bar-container">
         <div class="top-bar-left">
           <span class="live-dot"></span>
-          <span>Available 24/7 Emergency Tree Service &bull; Since 1985</span>
+          <span>Available Emergency Tree Service &bull; </span>
         </div>
         <div class="top-bar-right">
-          <span class="top-badge-item">ISA Certified Arborists &bull; Licensed, Bonded &amp; Insured</span>
+          <span class="top-badge-item">Experienced tree care crews &bull; Licensed &amp; Insured Crews Available on Request</span>
           <span class="top-bar-divider">|</span>
           <a href={telHref} class="top-phone-link">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -294,7 +302,7 @@ const { gtmId, ga4Id, metaPixelId, turnstileSiteKey } = BUSINESS_CONFIG.tracking
                   if (feedback) {
                     feedback.className = 'estimate-feedback is-success';
                     feedback.textContent =
-                      'Estimate request received! Thank you — a Top Tree Trimming specialist will call you shortly. Need urgent 24/7 dispatch? Call ' +
+                      'Estimate request received! Thank you — a Top Tree Trimming specialist will call you shortly. Need urgent dispatch? Call ' +
                       fallbackPhone +
                       '.';
                   }

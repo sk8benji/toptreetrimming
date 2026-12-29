@@ -79,7 +79,7 @@ export const CITIES_LIST: CityData[] = [
       'https://maps.google.com/maps?q=Northridge%2C%20Los%20Angeles%2C%20CA&t=&z=13&ie=UTF8&iwloc=&output=embed',
     metaTitle: 'Tree Service in Northridge, CA | Top Tree Trimming',
     metaDescription:
-      'Professional tree service in Northridge, CA (91324, 91325). Tree trimming, ISA pruning, safe removal & stump grinding by Top Tree Trimming. (818) 390-9264.',
+      'Professional tree service in Northridge, CA (91324, 91325). Tree trimming, structural pruning, safe removal & stump grinding by Top Tree Trimming. (818) 390-9264.',
     h1: 'Tree Service in Northridge, CA | Top Tree Trimming',
     zipCodes: ['91324', '91325', '91326', '91330'],
     neighborhoods: [
@@ -109,7 +109,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Half-acre ranch estates with mature conifers in Sherwood Forest, suburban pool homes in 91324 and 91325, multi-unit student rentals near CSUN, and retail plazas along Reseda Blvd and Nordhoff St.',
     directLocalSummary:
-      'Top Tree Trimming provides Northridge homeowners and property managers with ISA-standard tree trimming, deadwood pruning, sectional tree removal, and stump grinding. Dispatched directly along Nordhoff St and Roscoe Blvd from our West Valley yard, arrival depends on schedule and storm load. Call (818) 390-9264 for a free on-site estimate.',
+      'Top Tree Trimming provides Northridge homeowners and property managers with professional tree trimming, deadwood pruning, sectional tree removal, and stump grinding. Dispatched directly along Nordhoff St and Roscoe Blvd from our West Valley yard, arrival depends on schedule and storm load. Call (818) 390-9264 for a free on-site estimate.',
     localClimateAndTreeFactors:
       'Northridge sits directly in the path of north-to-south canyon gusts pouring out of Aliso Canyon and the CA-118 corridor. Tall 60-foot Canary Island pines, deodar cedars, and liquidambars planted on large 1960s Sherwood Forest and Devonshire Estates lots accumulate heavy end-weight and cones that snap limbs when winds exceed 40 mph.',
     localProblemsAndFieldWork:
@@ -120,7 +120,7 @@ export const CITIES_LIST: CityData[] = [
     faqs: [
       {
         q: 'How fast can your crew reach Northridge for tree work or storm damage?',
-        a: 'Our trucks travel straight east along Roscoe Blvd, Nordhoff St, and Tampa Ave from our nearby Canoga Park yard. Routine free estimates are scheduled promptly, and 24/7 emergency dispatch depends on active storm demand and street access.',
+        a: 'Our trucks travel straight east along Roscoe Blvd, Nordhoff St, and Tampa Ave from our nearby Canoga Park yard. Routine free estimates are scheduled promptly, and emergency dispatch depends on active storm demand and street access.',
       },
       {
         q: 'Are large oaks and sycamores protected on Northridge estate lots?',
@@ -143,7 +143,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Interior deadwood, heavy pine cone clusters, and competing leaders in mature Sherwood Forest and Devonshire Estates shade trees.',
-        localDiagnostic: 'ISA evaluation of branch unions, bark beetle stress signs, and seasonal pruning windows.',
+        localDiagnostic: 'structural evaluation of branch unions, bark beetle stress signs, and seasonal pruning windows.',
         localExecutionNote: 'Spikeless rope access and clean collar cuts to preserve long-lived estate canopy health.',
       },
       'tree-removal': {
@@ -204,7 +204,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Spacious suburban estate lots west of I-405 along Hayvenhurst and Haskell Aves, dense multi-family apartment courtyards and townhomes east of I-405 along Sepulveda Blvd, and retail strip plazas.',
     directLocalSummary:
-      'Top Tree Trimming serves North Hills (91343) with licensed residential and commercial tree trimming, structural pruning, tight-lot tree removal, and below-grade stump grinding. Crews travel east down Roscoe Blvd and Parthenia St from our Canoga Park yard, with arrival based on traffic and urgency. Call (818) 390-9264.',
+      'Top Tree Trimming serves North Hills (91343) with residential and commercial tree trimming, structural pruning, tight-lot tree removal, and below-grade stump grinding. Crews travel east down Roscoe Blvd and Parthenia St from our Canoga Park yard, with arrival based on traffic and urgency. Call (818) 390-9264.',
     localClimateAndTreeFactors:
       'Flat valley-floor heat in 91343 accelerates vigorous canopy shoots on fast-growing tipu, ficus, mulberry, and Mexican fan palms. East of I-405, tight courtyard spacings force canopies directly over carport roofs and utility service lines, while large west-side ranch lots carry aging 50-year-old shade trees needing weight reduction.',
     localProblemsAndFieldWork:
@@ -219,7 +219,7 @@ export const CITIES_LIST: CityData[] = [
       },
       {
         q: 'How is response time scheduled for North Hills tree service calls?',
-        a: 'Crews dispatch along Roscoe Blvd, Parthenia St, and Nordhoff St from our Canoga Park base. Free estimate visits are booked in clear appointment windows, and 24/7 emergency response depends on active storm conditions.',
+        a: 'Crews dispatch along Roscoe Blvd, Parthenia St, and Nordhoff St from our Canoga Park base. Free estimate visits are booked in clear appointment windows, and emergency response depends on active storm conditions.',
       },
       {
         q: 'Are tree removal permits required in North Hills 91343?',
@@ -239,7 +239,7 @@ export const CITIES_LIST: CityData[] = [
       'tree-pruning': {
         localProblem: 'Congested interior watersprouts from previously topped mulberry and ash trees plus dead limbs over North Hills patios.',
         localDiagnostic: 'Evaluating structural limb attachment strength and decay pockets before corrective pruning.',
-        localExecutionNote: 'Crown restoration and deadwood removal following ISA arboricultural standards.',
+        localExecutionNote: 'Crown restoration and deadwood removal following arboricultural standards.',
       },
       'tree-removal': {
         localProblem: 'Root-invasive ficus lifting driveways, storm-cracked shade trees, and backyard trunks blocking ADU construction in 91343.',
@@ -270,7 +270,7 @@ export const CITIES_LIST: CityData[] = [
       'https://maps.google.com/maps?q=15751%20Roxford%20St%20%23N%2C%20Sylmar%2C%20CA%2091342&t=&z=13&ie=UTF8&iwloc=&output=embed',
     metaTitle: 'Tree Service in Sylmar, CA | Top Tree Trimming',
     metaDescription:
-      'Local tree service in Sylmar, CA (15751 Roxford St #N). Wind-resistant trimming, ISA pruning, tree removal & stump grinding. Call (818) 390-9391 today.',
+      'Local tree service in Sylmar, CA (15751 Roxford St #N). Wind-resistant trimming, structural pruning, tree removal & stump grinding. Call (818) 390-9391 today.',
     h1: 'Tree Service in Sylmar, CA | Top Tree Trimming',
     zipCodes: ['91342', '91392'],
     neighborhoods: [
@@ -311,7 +311,7 @@ export const CITIES_LIST: CityData[] = [
     faqs: [
       {
         q: 'Where is your Sylmar office and how do I schedule an estimate?',
-        a: 'Our Sylmar location is at 15751 Roxford St #N, Sylmar, CA 91342. Call our local line at (818) 390-9391 to request a free on-site tree evaluation or 24/7 storm response anywhere in 91342.',
+        a: 'Our Sylmar location is at 15751 Roxford St #N, Sylmar, CA 91342. Call our local line at (818) 390-9391 to request a free on-site tree evaluation or storm response anywhere in 91342.',
       },
       {
         q: 'Can tree trimming help meet Sylmar foothill brush and fire-clearance rules?',
@@ -334,7 +334,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Storm-cracked interior limbs, co-dominant pine leaders, and deadwood inside mature foothill and equestrian property trees.',
-        localDiagnostic: 'ISA structural check of trunk unions, decay cavities, and seasonal pruning windows.',
+        localDiagnostic: 'structural check of trunk unions, decay cavities, and seasonal pruning windows.',
         localExecutionNote: 'ANSI Z133.1 deadwood excision and subordination cuts to prevent winter wind-split failures.',
       },
       'tree-removal': {
@@ -366,7 +366,7 @@ export const CITIES_LIST: CityData[] = [
       'https://maps.google.com/maps?q=15100%20Burbank%20Blvd%2C%20Sherman%20Oaks%2C%20CA%2091411&t=&z=13&ie=UTF8&iwloc=&output=embed',
     metaTitle: 'Tree Service in Sherman Oaks, CA | Top Tree Trimming',
     metaDescription:
-      'ISA Certified tree service in Sherman Oaks, CA (15100 Burbank Blvd). Hillside & residential trimming, pruning, removal & stump grinding. (818) 390-9264.',
+      'professional tree service in Sherman Oaks, CA (15100 Burbank Blvd). Hillside & residential trimming, pruning, removal & stump grinding. (818) 390-9264.',
     h1: 'Tree Service in Sherman Oaks, CA | Top Tree Trimming',
     zipCodes: ['91403', '91411', '91423', '91413'],
     neighborhoods: [
@@ -396,7 +396,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Steep canyon and hillside estates south of Ventura Blvd toward Mulholland Dr, gated architectural pool residences in Longridge and Chandler Estates, mid-century homes north of Burbank Blvd, and Ventura Blvd boutiques and apartments.',
     directLocalSummary:
-      'From our Sherman Oaks address at 15100 Burbank Blvd (91411), Top Tree Trimming delivers precision tree trimming, ISA structural pruning, tight-hillside tree removal, and compact-access stump grinding across 91403, 91411, and 91423. Arrival windows depend on canyon street staging and schedule. Call (818) 390-9264.',
+      'From our Sherman Oaks address at 15100 Burbank Blvd (91411), Top Tree Trimming delivers precision tree trimming, structural pruning, tight-hillside tree removal, and compact-access stump grinding across 91403, 91411, and 91423. Arrival windows depend on canyon street staging and schedule. Call (818) 390-9264.',
     localClimateAndTreeFactors:
       'Sherman Oaks combines two distinct arboricultural zones: flat alluvial lots north of Ventura Blvd lined with giant 70-year-old camphor, elm, and ficus shade trees, and steep Santa Monica Mountain canyon slopes south of Ventura Blvd where protected Coast Live Oaks, towering pines, and Italian cypress grow over narrow driveways and glass-walled decks.',
     localProblemsAndFieldWork:
@@ -415,7 +415,7 @@ export const CITIES_LIST: CityData[] = [
       },
       {
         q: 'Are Coast Live Oaks protected in the Sherman Oaks hills?',
-        a: 'Yes. Native Coast Live Oaks, Valley Oaks, California Sycamores, and Southern California Black Walnuts are protected under City of Los Angeles municipal code. We follow ISA health-pruning practices and advise when city permits are required.',
+        a: 'Yes. Native Coast Live Oaks, Valley Oaks, California Sycamores, and Southern California Black Walnuts are protected under City of Los Angeles municipal code. We follow health-focused pruning practices and advise when city permits are required.',
       },
       {
         q: 'Do you trim tall ficus and podocarpus privacy hedges on Sherman Oaks estates?',
@@ -430,7 +430,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Dead interior limbs and heavy lateral branches on mature Sherman Oaks oaks, sycamores, jacarandas, and magnolias.',
-        localDiagnostic: 'ISA structural evaluation respecting native oak dormancy and vascular health.',
+        localDiagnostic: 'structural evaluation respecting native oak dormancy and vascular health.',
         localExecutionNote: 'Spikeless climbing and sanitized branch-collar cuts on specimen estate trees.',
       },
       'tree-removal': {
@@ -461,7 +461,7 @@ export const CITIES_LIST: CityData[] = [
       'https://maps.google.com/maps?q=Woodland%20Hills%2C%20Los%20Angeles%2C%20CA&t=&z=13&ie=UTF8&iwloc=&output=embed',
     metaTitle: 'Tree Service in Woodland Hills, CA | Top Tree Trimming',
     metaDescription:
-      'ISA Certified tree service in Woodland Hills, CA (91364, 91367). Oak-aware pruning, tree trimming, safe removal & stump grinding. Call (818) 390-9264.',
+      'professional tree service in Woodland Hills, CA (91364, 91367). Oak-aware pruning, tree trimming, safe removal & stump grinding. Call (818) 390-9264.',
     h1: 'Tree Service in Woodland Hills, CA | Top Tree Trimming',
     zipCodes: ['91364', '91367', '91365', '91371'],
     neighborhoods: [
@@ -491,7 +491,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Half-acre ranch estates in Walnut Acres (91367), wooded hillside homes in the Girard Tract south of Ventura Blvd (91364), suburban pool homes in Carlton Terrace, and commercial/HOA properties around Warner Center.',
     directLocalSummary:
-      'Located minutes north in Canoga Park, Top Tree Trimming serves Woodland Hills (91364 and 91367) with ISA-certified tree trimming, native-aware pruning, hazardous tree removal, and stump grinding. Arrival windows depend on crew schedule, canyon access, and storm priority. Call (818) 390-9264 for a free on-site inspection.',
+      'Located minutes north in Canoga Park, Top Tree Trimming serves Woodland Hills (91364 and 91367) with professional tree trimming, native-aware pruning, hazardous tree removal, and stump grinding. Arrival windows depend on crew schedule, canyon access, and storm priority. Call (818) 390-9264 for a free on-site inspection.',
     localClimateAndTreeFactors:
       'Woodland Hills consistently records the hottest summer temperatures in Los Angeles, often exceeding 105 degrees. Extreme heat and dry foothill soils cause summer limb drop in mature eucalyptus, oaks, and elms, while dense wooded canyons south of Ventura Blvd require fire-wise deadwood and roof clearance.',
     localProblemsAndFieldWork:
@@ -506,7 +506,7 @@ export const CITIES_LIST: CityData[] = [
       },
       {
         q: 'How fast can your crew arrive in Woodland Hills 91364 or 91367?',
-        a: 'Our main yard on Saticoy St sits right next door to Woodland Hills down Topanga Canyon Blvd and De Soto Ave. We schedule routine free estimates quickly and dispatch 24/7 for storm emergencies based on severity and road access.',
+        a: 'Our main yard on Saticoy St sits right next door to Woodland Hills down Topanga Canyon Blvd and De Soto Ave. We schedule routine free estimates quickly and dispatch for storm emergencies based on severity and road access.',
       },
       {
         q: 'Why do healthy-looking branches drop during Woodland Hills summer heat waves?',
@@ -525,7 +525,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Heavy horizontal limbs prone to summer limb drop and deadwood inside Woodland Hills oaks, walnuts, sycamores, and pines.',
-        localDiagnostic: 'ISA Certified Arborist structural check of branch unions, fungal conks, and native species protections.',
+        localDiagnostic: 'experienced tree care specialist structural check of branch unions, fungal conks, and native species protections.',
         localExecutionNote: 'Conservative collar cuts timed to protect vascular health through 105-degree Valley summers.',
       },
       'tree-removal': {
@@ -557,7 +557,7 @@ export const CITIES_LIST: CityData[] = [
     napNote: 'Mobile service-area arborist crews serving all Burbank neighborhoods by appointment.',
     metaTitle: 'Tree Service in Burbank, CA | Top Tree Trimming',
     metaDescription:
-      'Licensed tree service in Burbank, CA (91501-91506). Tree trimming, ISA pruning, safe removal & stump grinding for homes and studios. Call (818) 390-9264.',
+      'Tree service in Burbank, CA (91501-91506). Tree trimming, structural pruning, safe removal & stump grinding for homes and studios. Call (818) 390-9264.',
     h1: 'Tree Service in Burbank, CA | Top Tree Trimming',
     zipCodes: ['91501', '91502', '91504', '91505', '91506'],
     neighborhoods: [
@@ -621,7 +621,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Aging 70-to-80-year-old shade and fruit trees in 91505 and 91506 carrying heavy interior deadwood and crossing scaffold limbs.',
-        localDiagnostic: 'ISA evaluation of trunk hollows, co-dominant unions, and seasonal structural pruning needs.',
+        localDiagnostic: 'structural evaluation of trunk hollows, co-dominant unions, and seasonal structural pruning needs.',
         localExecutionNote: 'Precision collar cuts that extend mature tree longevity without harsh topping.',
       },
       'tree-removal': {
@@ -652,7 +652,7 @@ export const CITIES_LIST: CityData[] = [
       'https://maps.google.com/maps?q=Granada%20Hills%2C%20Los%20Angeles%2C%20CA&t=&z=13&ie=UTF8&iwloc=&output=embed',
     metaTitle: 'Tree Service in Granada Hills, CA | Top Tree Trimming',
     metaDescription:
-      'ISA Certified tree service in Granada Hills, CA (91344). Wind-resistant tree trimming, pruning, removal & stump grinding. Free estimates: (818) 390-9264.',
+      'professional tree service in Granada Hills, CA (91344). Wind-resistant tree trimming, pruning, removal & stump grinding. Free estimates: (818) 390-9264.',
     h1: 'Tree Service in Granada Hills, CA | Top Tree Trimming',
     zipCodes: ['91344', '91394'],
     neighborhoods: [
@@ -682,7 +682,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Mid-century modern flat-roof Eichler homes in Balboa Highlands with floor-to-ceiling atrium glass, hillside view estates around Knollwood and O’Melveny Park, classic 1960s ranch homes, and Chatsworth St retail businesses.',
     directLocalSummary:
-      'Top Tree Trimming provides Granada Hills (91344) with wind-aware tree trimming, ISA structural pruning, sectional tree removal, and stump grinding. Dispatched directly up Balboa Blvd and CA-118 from our West Valley yard, arrival depends on active rigging schedules and windstorm priority. Call (818) 390-9264.',
+      'Top Tree Trimming provides Granada Hills (91344) with wind-aware tree trimming, structural pruning, sectional tree removal, and stump grinding. Dispatched directly up Balboa Blvd and CA-118 from our West Valley yard, arrival depends on active rigging schedules and windstorm priority. Call (818) 390-9264.',
     localClimateAndTreeFactors:
       'Granada Hills sits directly beneath Bee Canyon and O’Melveny Park, where downslope Santa Ana winds hit 50 to 70 mph every autumn and winter. Iconic towering deodar cedars, pines, and historic citrus trees across 91344 face intense wind shear—especially dangerous above flat-roof mid-century Eichler homes and exposed hillside tile roofs.',
     localProblemsAndFieldWork:
@@ -704,7 +704,7 @@ export const CITIES_LIST: CityData[] = [
         a: 'Late summer through early autumn—before peak October-to-February Santa Ana windstorms funnel out of O’Melveny Park and Bee Canyon—is ideal for removing deadwood and reducing outer wind-sail leverage.',
       },
       {
-        q: 'Do you provide 24/7 emergency fallen-tree service in Granada Hills?',
+        q: 'Do you provide emergency fallen-tree service in Granada Hills?',
         a: 'Yes. During high-wind events along CA-118 and Rinaldi St, call (818) 390-9264 day or night to confirm emergency crew availability for split limbs or uprooted trees blocking driveways or roofs.',
       },
     ],
@@ -716,7 +716,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Heavy deadwood, storm-hung branches, and aging citrus or oak limbs in Old Granada Hills and Knollwood.',
-        localDiagnostic: 'ISA structural inspection of conifer leader attachments, citrus health, and native oak status.',
+        localDiagnostic: 'structural inspection of conifer leader attachments, citrus health, and native oak status.',
         localExecutionNote: 'Zero-impact rigging over Balboa Highlands glass atriums and backyard pool decks.',
       },
       'tree-removal': {
@@ -748,7 +748,7 @@ export const CITIES_LIST: CityData[] = [
       'https://maps.google.com/maps?q=20250%20W%20Sorrento%20Ln%20%23310.1%2C%20Porter%20Ranch%2C%20CA%2091326&t=&z=13&ie=UTF8&iwloc=&output=embed',
     metaTitle: 'Tree Service in Porter Ranch, CA | Top Tree Trimming',
     metaDescription:
-      'Local tree service in Porter Ranch, CA (20250 W Sorrento Ln). HOA & hillside tree trimming, ISA pruning, removal & stump grinding. Call (818) 714-7120.',
+      'Local tree service in Porter Ranch, CA (20250 W Sorrento Ln). HOA & hillside tree trimming, structural pruning, removal & stump grinding. Call (818) 714-7120.',
     h1: 'Tree Service in Porter Ranch, CA | Top Tree Trimming',
     zipCodes: ['91326'],
     neighborhoods: [
@@ -778,7 +778,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Guard-gated HOA hillside estates in Renaissance and Westcliffe, canyon-rim view lots with outdoor kitchens and infinity pools, classic two-story homes around Porter Valley Country Club, and modern commercial plazas.',
     directLocalSummary:
-      'From our local Porter Ranch location at 20250 W Sorrento Ln #310.1 (91326), Top Tree Trimming serves gated HOA neighborhoods and hillside homes with wind-engineered tree trimming, ISA structural pruning, sectional tree removal, and stump grinding. Arrival depends on gate clearance and storm conditions. Call (818) 714-7120.',
+      'From our local Porter Ranch location at 20250 W Sorrento Ln #310.1 (91326), Top Tree Trimming serves gated HOA neighborhoods and hillside homes with wind-engineered tree trimming, structural pruning, sectional tree removal, and stump grinding. Arrival depends on gate clearance and storm conditions. Call (818) 714-7120.',
     localClimateAndTreeFactors:
       'Perched high in the Santa Susana Mountain foothills, Porter Ranch is famous for extreme canyon wind events funneling down Limekiln and Aliso Canyons across engineered cut-and-fill hillside slopes. Shallowly irrigated HOA slopes combined with top-heavy pines, olives, and cypresses create severe wind-throw and wildfire-fuel challenges.',
     localProblemsAndFieldWork:
@@ -789,15 +789,15 @@ export const CITIES_LIST: CityData[] = [
     faqs: [
       {
         q: 'How do I contact your Porter Ranch tree care team directly?',
-        a: 'Our Porter Ranch address is 20250 W Sorrento Ln #310.1, Porter Ranch, CA 91326, and our direct local phone line is (818) 714-7120. Call anytime to schedule a free on-site estimate or 24/7 windstorm response.',
+        a: 'Our Porter Ranch address is 20250 W Sorrento Ln #310.1, Porter Ranch, CA 91326, and our direct local phone line is (818) 714-7120. Call anytime to schedule a free on-site estimate or windstorm response.',
       },
       {
         q: 'Can your crew work inside guard-gated Porter Ranch HOA communities?',
-        a: 'Yes. We are licensed, bonded, and insured, and we routinely coordinate gate entry, street parking rules, and clean work-hour schedules for homeowners and HOA managers across Renaissance, Westcliffe, and Porter Ranch Estates.',
+        a: 'Licensed & Insured Crews Available on Request. We routinely coordinate gate entry, street parking rules, and clean work-hour schedules for homeowners and HOA managers across Renaissance, Westcliffe, and Porter Ranch Estates.',
       },
       {
         q: 'How do you prepare Porter Ranch trees for severe canyon windstorms?',
-        a: 'Instead of topping—which ruins tree structure and causes weak regrowth—our ISA Certified Arborists perform selective interior crown thinning and end-weight reduction so 50+ mph canyon gusts pass cleanly through the canopy.',
+        a: 'Instead of topping—which ruins tree structure and causes weak regrowth—our experienced tree care crews perform selective interior crown thinning and end-weight reduction so 50+ mph canyon gusts pass cleanly through the canopy.',
       },
       {
         q: 'Do you help with LAFD fire-zone tree clearance in 91326?',
@@ -812,7 +812,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Wind-cracked interior limbs, co-dominant pine stems, and deadwood in Porter Valley and hillside HOA landscapes.',
-        localDiagnostic: 'ISA structural inspection of root-flare anchoring on irrigated hillside slopes and native oak rules.',
+        localDiagnostic: 'structural inspection of root-flare anchoring on irrigated hillside slopes and native oak rules.',
         localExecutionNote: 'Precision ANSI Z133.1 collar cuts that strengthen trees against seasonal canyon gusts.',
       },
       'tree-removal': {
@@ -843,7 +843,7 @@ export const CITIES_LIST: CityData[] = [
     napNote: 'Mobile service-area arborist crews serving Pasadena residential and commercial properties by appointment.',
     metaTitle: 'Tree Service in Pasadena, CA | Top Tree Trimming',
     metaDescription:
-      'ISA Certified tree service in Pasadena, CA. Heritage oak-aware pruning, tree trimming, safe removal & stump grinding. Free estimate: (626) 349-6637.',
+      'professional tree service in Pasadena, CA. Heritage oak-aware pruning, tree trimming, safe removal & stump grinding. Free estimate: (626) 349-6637.',
     h1: 'Tree Service in Pasadena, CA | Top Tree Trimming',
     zipCodes: ['91101', '91103', '91104', '91105', '91106', '91107'],
     neighborhoods: [
@@ -873,7 +873,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Early-1900s Craftsman bungalows in Bungalow Heaven, grand historic estates in Oak Knoll and San Rafael, wooded canyon homes along the Arroyo Seco and Eaton Canyon, and commercial/multi-family buildings near Lake Ave and Colorado Blvd.',
     directLocalSummary:
-      'Top Tree Trimming serves Pasadena (91101 through 91107) with ISA-certified tree trimming, heritage-conscious structural pruning, careful sectional tree removal, palm skinning, and stump grinding. Dispatched via CA-134 and I-210, arrival times depend on freeway traffic and active jobs. Call our Pasadena line at (626) 349-6637.',
+      'Top Tree Trimming serves Pasadena (91101 through 91107) with professional tree trimming, heritage-conscious structural pruning, careful sectional tree removal, palm skinning, and stump grinding. Dispatched via CA-134 and I-210, arrival times depend on freeway traffic and active jobs. Call our Pasadena line at (626) 349-6637.',
     localClimateAndTreeFactors:
       'Pasadena boasts one of the oldest and densest urban canopies in Southern California, anchored by century-old Coast Live and Engelmann oaks, towering camphors, and deodar cedars. Foothill windstorms sweeping down Eaton Canyon and the Arroyo Seco—remembered vividly from major San Gabriel wind events—place enormous torque on historic crowns.',
     localProblemsAndFieldWork:
@@ -888,7 +888,7 @@ export const CITIES_LIST: CityData[] = [
       },
       {
         q: 'What phone number reaches your Pasadena tree service dispatch?',
-        a: 'Call our local Pasadena line at (626) 349-6637 to schedule a free on-site arborist evaluation or confirm 24/7 emergency storm availability across 91101, 91103, 91104, 91105, 91106, and 91107.',
+        a: 'Call our local Pasadena line at (626) 349-6637 to schedule a free on-site arborist evaluation or confirm emergency storm availability across 91101, 91103, 91104, 91105, 91106, and 91107.',
       },
       {
         q: 'How do you protect historic Craftsman roofs and gardens in Pasadena?',
@@ -907,7 +907,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Interior deadwood and storm-stressed limbs on Pasadena Coast Live Oaks, Engelmann Oaks, sycamores, and magnolias.',
-        localDiagnostic: 'ISA Certified Arborist assessment aligned with ANSI standards and Pasadena municipal code limits.',
+        localDiagnostic: 'experienced tree care specialist assessment aligned with ANSI standards and Pasadena municipal code limits.',
         localExecutionNote: 'Spikeless rope climbing and sterile collar cuts on high-value heritage specimens.',
       },
       'tree-removal': {
@@ -968,7 +968,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Single-family residential lots with deep backyard fruit trees and multi-car driveways, multi-unit duplexes and apartment courts, retail centers along Ramona Blvd and Puente Ave, and warehouse/industrial yards near I-605 and Arrow Hwy.',
     directLocalSummary:
-      'Top Tree Trimming provides Baldwin Park (91706) homeowners and commercial facilities with licensed tree trimming, structural deadwood pruning, hazardous tree removal, palm skinning, and stump grinding. Crews dispatch along I-10 and I-605, with arrival based on schedule and traffic. Call our local line at (626) 507-9658.',
+      'Top Tree Trimming provides Baldwin Park (91706) homeowners and commercial facilities with tree trimming, structural deadwood pruning, hazardous tree removal, palm skinning, and stump grinding. Crews dispatch along I-10 and I-605, with arrival based on schedule and traffic. Call our local line at (626) 507-9658.',
     localClimateAndTreeFactors:
       'Resting on coarse alluvial San Gabriel River wash soils near Santa Fe Dam, Baldwin Park gets hot San Gabriel Valley summers that fuel rapid vertical growth on Mexican fan palms, ficus, elms, and backyard fruit trees. Heavy monsoon humidity spikes and winter windstorms frequently overload unpruned canopies over residential roofs and rear carports.',
     localProblemsAndFieldWork:
@@ -1002,7 +1002,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Heavy deadwood, crossing limbs, and previously topped shade trees in central and north Baldwin Park yards.',
-        localDiagnostic: 'ISA structural evaluation of branch unions, decay pockets, and fruit-tree canopy balance.',
+        localDiagnostic: 'structural evaluation of branch unions, decay pockets, and fruit-tree canopy balance.',
         localExecutionNote: 'Sanitized ANSI Z133.1 collar cuts that restore wind resistance and tree health.',
       },
       'tree-removal': {
@@ -1034,7 +1034,7 @@ export const CITIES_LIST: CityData[] = [
     napNote: 'Mobile service-area arborist crews serving San Dimas residential, equestrian, and commercial properties by appointment.',
     metaTitle: 'Tree Service in San Dimas, CA | Top Tree Trimming',
     metaDescription:
-      'ISA Certified tree service in San Dimas, CA (91773). Tree trimming, oak-aware pruning, safe removal & stump grinding. Free estimate: (909) 551-2875.',
+      'professional tree service in San Dimas, CA (91773). Tree trimming, oak-aware pruning, safe removal & stump grinding. Free estimate: (909) 551-2875.',
     h1: 'Tree Service in San Dimas, CA | Top Tree Trimming',
     zipCodes: ['91773'],
     neighborhoods: [
@@ -1064,7 +1064,7 @@ export const CITIES_LIST: CityData[] = [
     propertyTypes:
       'Hillside custom homes and HOA communities in Via Verde, equestrian and wooded canyon properties near San Dimas Canyon Rd, suburban ranch homes along Bonita Ave and Gladstone St, and business parks along Arrow Hwy.',
     directLocalSummary:
-      'Top Tree Trimming serves San Dimas (91773) with ISA-certified tree trimming, structural deadwood pruning, hazardous hillside tree removal, palm skinning, and stump grinding. Dispatched along the I-210 and CA-57 corridor, arrival windows depend on schedule and traffic. Call (909) 551-2875 for a free on-site inspection.',
+      'Top Tree Trimming serves San Dimas (91773) with professional tree trimming, structural deadwood pruning, hazardous hillside tree removal, palm skinning, and stump grinding. Dispatched along the I-210 and CA-57 corridor, arrival windows depend on schedule and traffic. Call (909) 551-2875 for a free on-site inspection.',
     localClimateAndTreeFactors:
       'Bordered by the San Gabriel Mountains to the north and Bonelli Regional Park hills to the south, San Dimas experiences hot foothill summers and brisk canyon wind gusts down San Dimas Canyon. Mature pines, eucalyptus, peppers, and native oaks on sloped Via Verde and northern foothill lots demand fire-safe deadwood removal and balanced crown weight.',
     localProblemsAndFieldWork:
@@ -1098,7 +1098,7 @@ export const CITIES_LIST: CityData[] = [
       },
       'tree-pruning': {
         localProblem: 'Interior deadwood, storm-stressed limbs, and competing leaders in San Dimas oaks, sycamores, pines, and pepper trees.',
-        localDiagnostic: 'ISA Certified Arborist structural review respecting San Dimas Tree Preservation rules.',
+        localDiagnostic: 'experienced tree care specialist structural review respecting San Dimas Tree Preservation rules.',
         localExecutionNote: 'Spikeless climbing and clean ANSI Z133.1 collar cuts for long-term canopy health.',
       },
       'tree-removal': {

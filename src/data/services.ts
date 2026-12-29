@@ -1,5 +1,5 @@
 // 4 Core Commercial Tree Care Pillars + 2 Specialty Offerings for Top Tree Trimming.
-// Aligned with agent-service-page.md: real arboricultural terminology, ANSI Z133.1 / ISA practices,
+// Aligned with agent-service-page.md: real arboricultural terminology, ANSI Z133.1 / practices,
 // real equipment & decision criteria, zero fixed prices, zero invented claims, no semicolons or em-dashes.
 
 export interface EquipmentRow {
@@ -58,7 +58,7 @@ export const CORE_SERVICES: ServicePillar[] = [
     shortName: 'Tree Trimming',
     badge: 'Canopy & Clearance',
     image: '/images/service-tree-trimming.webp',
-    imageAlt: 'ISA certified arborist performing residential canopy tree trimming and roof clearance',
+    imageAlt: 'certified arborist performing residential canopy tree trimming and roof clearance',
     secondaryImage: '/images/crew-arborist-inspection.webp',
     secondaryImageAlt: 'Certified arborist evaluating tree canopy clearance and branch weight distribution',
     shortDescription:
@@ -98,7 +98,7 @@ export const CORE_SERVICES: ServicePillar[] = [
         symptom: 'Uneven, lopsided canopy leaning toward structures or neighbors',
         cause: 'Phototropic growth toward sunlight or uneven past cuts',
         risk: 'Asymmetric load stresses the root plate and main trunk union',
-        nextStep: 'Have an ISA Certified Arborist balance end-weight through reduction cuts.',
+        nextStep: 'Have an experienced tree care specialist balance end-weight through reduction cuts.',
       },
     ],
     procedure: {
@@ -180,13 +180,13 @@ export const CORE_SERVICES: ServicePillar[] = [
     urlPrefix: 'tree-pruning',
     name: 'Tree Pruning',
     shortName: 'Tree Pruning',
-    badge: 'ISA Health & Structure',
+    badge: 'Health & Structure',
     image: '/images/service-tree-pruning.webp',
     imageAlt: 'Arborist making a precise structural tree pruning cut outside the branch collar',
     secondaryImage: '/images/service-tree-trimming.webp',
     secondaryImageAlt: 'Healthy structurally pruned shade tree canopy allowing dappled sunlight and airflow',
     shortDescription:
-      'Health-focused deadwood removal, structural training for young and mature trees, diseased limb excision, and crown restoration performed by ISA Certified Arborists.',
+      'Health-focused deadwood removal, structural training for young and mature trees, diseased limb excision, and crown restoration performed by experienced tree care crews.',
     cardBullets: [
       'Dead, dying, diseased & crossing limb removal',
       'Co-dominant stem subordination & structural balance',
@@ -227,7 +227,7 @@ export const CORE_SERVICES: ServicePillar[] = [
     ],
     procedure: {
       inspection:
-        'An ISA Certified Arborist examines trunk flare health, scaffold limb attachments, included bark unions, fungal fruiting bodies, pest activity, and seasonal dormancy timing.',
+        'An experienced tree care specialist examines trunk flare health, scaffold limb attachments, included bark unions, fungal fruiting bodies, pest activity, and seasonal dormancy timing.',
       safety:
         'All climbers and ground technicians follow ANSI Z133.1 safety requirements, wearing rated helmets, eye protection, and chainsaw protection while isolating drop zones below the tree.',
       execution:
@@ -240,7 +240,7 @@ export const CORE_SERVICES: ServicePillar[] = [
         category: 'Arborist Diagnostics',
         item: 'Sounding mallet, binoculars & root-collar probe',
         application: 'Checking hollow decay pockets, upper unions, and girdling roots',
-        standard: 'ISA visual tree assessment guidelines',
+        standard: 'visual tree assessment guidelines',
       },
       {
         category: 'Sterile Hand Pruning',
@@ -310,10 +310,10 @@ export const CORE_SERVICES: ServicePillar[] = [
     secondaryImage: '/images/crew-arborist-inspection.webp',
     secondaryImageAlt: 'Certified arborist assessing hazardous tree lean and drop zone rigging clearance',
     shortDescription:
-      'Safe sectional dismantling and removal of dead, storm-damaged, root-invasive, or hazardous trees in tight residential yards and commercial sites, plus 24/7 emergency dispatch.',
+      'Safe sectional dismantling and removal of dead, storm-damaged, root-invasive, or hazardous trees in tight residential yards and commercial sites, plus emergency dispatch.',
     cardBullets: [
       'Controlled rope-rigged dismantling in tight yards',
-      '24/7 emergency storm & fallen tree response',
+      'emergency storm & fallen tree response',
       'Complete trunk bucking, brush chipping & haul-away',
     ],
     serviceTypeSchema: 'Hazardous and Residential Tree Removal',
@@ -328,13 +328,13 @@ export const CORE_SERVICES: ServicePillar[] = [
         symptom: 'Cracked or heaving soil mounding on one side of the root plate',
         cause: 'Root-plate failure after heavy winter rain followed by canyon gusts',
         risk: 'Imminent whole-tree uprooting toward roofs, vehicles, or power lines',
-        nextStep: 'Request immediate 24/7 emergency arborist assessment and stabilization or removal.',
+        nextStep: 'Request immediate emergency arborist assessment and stabilization or removal.',
       },
       {
         symptom: 'Deep vertical trunk cracks, hollow cavities, or shelf mushrooms at the base',
         cause: 'Internal heartwood and buttress-root decay reducing load capacity',
         risk: 'Catastrophic trunk snap even in moderate wind conditions',
-        nextStep: 'Have an ISA Certified Arborist evaluate residual shell thickness on site.',
+        nextStep: 'Have an experienced tree care specialist evaluate residual shell thickness on site.',
       },
       {
         symptom: 'More than 50 percent canopy dieback, sloughing bark, or beetle exit holes',
@@ -573,14 +573,14 @@ export const ADDITIONAL_SERVICES: AdditionalService[] = [
     ],
   },
   {
-    name: '24/7 Emergency Tree Service',
-    badge: '24/7 Storm Dispatch',
+    name: 'Emergency Tree Service',
+    badge: 'Storm Dispatch',
     image: '/images/hero-tree-service.webp',
-    imageAlt: '24/7 emergency tree service crew with bucket truck clearing storm-damaged limbs',
+    imageAlt: 'emergency tree service crew with bucket truck clearing storm-damaged limbs',
     shortDescription:
       'Round-the-clock emergency dispatch across the San Fernando Valley and LA County for fallen trees, split limbs over roofs or driveways, and windstorm hazards.',
     bulletPoints: [
-      '24/7 rapid dispatch for fallen or split trees',
+      'rapid dispatch for fallen or split trees',
       'Controlled rope & lift removal off roofs and fences',
       'Complete hazard stabilization & storm debris haul-away',
     ],

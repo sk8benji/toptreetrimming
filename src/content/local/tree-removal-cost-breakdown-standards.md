@@ -52,4 +52,4 @@ description: "Understand what drives professional tree removal scope in Los Ange
 </table>
 
 <h2>5. Why ANSI Z133.1 and Insurance Verification Matter</h2>
-<p>Tree removal is high-angle industrial rigging work. Before hiring any contractor, verify that the company is licensed, bonded, and insured, follows ANSI Z133.1 electrical and rigging standards, and inspects your property in person. Explore our companion guide on <a href="/local/tree-pruning-vs-trimming-guide/">Tree Pruning vs. Trimming</a> if you are unsure whether a mature tree can be preserved safely instead of removed.</p>
+<p>Tree removal is high-angle industrial rigging work. Before hiring any contractor, verify licensing and insurance, that the company follows ANSI Z133.1 electrical and rigging standards, and inspects your property in person. Explore our companion guide on <a href="/local/tree-pruning-vs-trimming-guide/">Tree Pruning vs. Trimming</a> if you are unsure whether a mature tree can be preserved safely instead of removed.</p>

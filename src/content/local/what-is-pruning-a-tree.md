@@ -15,7 +15,7 @@ description: "An arborist breakdown of what pruning a tree means: branch collar 
   <li><strong>The Branch Bark Ridge:</strong> The raised line of compressed bark along the top angle of the union.</li>
   <li><strong>The Branch Collar:</strong> The slightly swollen shoulder of trunk tissue wrapping around the base of the branch.</li>
 </ul>
-<p>Specialized defense cells inside the branch collar stop decay from entering the main trunk. An ISA-trained arborist places the final cut just outside this collar: cutting too close ("flush cutting") destroys the tree's defense zone, while leaving a long protruding stub delays closure and feeds decay fungi.</p>
+<p>Specialized defense cells inside the branch collar stop decay from entering the main trunk. An trained arborist places the final cut just outside this collar: cutting too close ("flush cutting") destroys the tree's defense zone, while leaving a long protruding stub delays closure and feeds decay fungi.</p>
 
 <h2>Why Arborists Use the Three-Cut Method on Heavy Limbs</h2>
 <p>Sawing straight down from the top of a heavy branch causes the limb to drop early and rip a long strip of live bark down the trunk. Instead, crews performing <a href="/tree-trimming/">Tree Pruning in Sherman Oaks</a> or <a href="/tree-trimming/">Tree Pruning in North Hills</a> execute three sequential cuts:</p>
