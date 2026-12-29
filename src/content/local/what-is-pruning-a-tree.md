@@ -18,7 +18,7 @@ description: "An arborist breakdown of what pruning a tree means: branch collar 
 <p>Specialized defense cells inside the branch collar stop decay from entering the main trunk. An ISA-trained arborist places the final cut just outside this collar: cutting too close ("flush cutting") destroys the tree's defense zone, while leaving a long protruding stub delays closure and feeds decay fungi.</p>
 
 <h2>Why Arborists Use the Three-Cut Method on Heavy Limbs</h2>
-<p>Sawing straight down from the top of a heavy branch causes the limb to drop early and rip a long strip of live bark down the trunk. Instead, crews performing <a href="/tree-service-in-sherman-oaks/tree-pruning-in-sherman-oaks/">Tree Pruning in Sherman Oaks</a> or <a href="/tree-service-in-north-hills/tree-pruning-in-north-hills/">Tree Pruning in North Hills</a> execute three sequential cuts:</p>
+<p>Sawing straight down from the top of a heavy branch causes the limb to drop early and rip a long strip of live bark down the trunk. Instead, crews performing <a href="/tree-trimming/">Tree Pruning in Sherman Oaks</a> or <a href="/tree-trimming/">Tree Pruning in North Hills</a> execute three sequential cuts:</p>
 <ol>
   <li><strong>Undercut:</strong> A shallow notch on the underside of the limb 12 to 18 inches out from the collar to stop bark tearing.</li>
   <li><strong>Top Relief Cut:</strong> A cut slightly farther out on top that drops or rope-releases the heavy limb weight cleanly.</li>

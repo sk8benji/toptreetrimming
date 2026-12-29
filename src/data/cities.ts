@@ -1226,31 +1226,3 @@ export function getCityByKey(key: string): CityData | undefined {
 
 // Builds unique, compliant SEO meta for each of the 32 City+Service pages:
 // Title <= 60 chars, Meta Description 145-155 chars, unique per city+service pair.
-export function getCityServiceSeo(city: CityData, service: ServicePillar) {
-  const shortServiceTitle: Record<ServicePillar['key'], string> = {
-    'tree-trimming': 'Tree Trimming',
-    'tree-pruning': 'Tree Pruning',
-    'tree-removal': 'Tree Removal',
-    'stump-grinding-and-removal': 'Stump Grinding',
-  };
-
-  const label = shortServiceTitle[service.key];
-  let title = `${label} in ${city.cityName}, CA | Top Tree Trimming`;
-  if (title.length > 60) {
-    title = `${label} in ${city.cityName} | Top Tree Trimming`;
-  }
-
-  const zipSample = city.zipCodes.slice(0, 2).join(' & ');
-  const descByService: Record<ServicePillar['key'], string> = {
-    'tree-trimming': `ISA Certified tree trimming in ${city.cityName}, CA (${zipSample}). Roof clearance, wind thinning & shaping by Top Tree Trimming. Call ${city.phone}.`,
-    'tree-pruning': `Structural tree pruning in ${city.cityName}, CA (${zipSample}). Deadwood removal & ANSI Z133.1 tree care by Top Tree Trimming. Call ${city.phone}.`,
-    'tree-removal': `Safe sectional tree removal in ${city.cityName}, CA (${zipSample}). Tight-yard rigging & 24/7 storm response by Top Tree Trimming. Call ${city.phone}.`,
-    'stump-grinding-and-removal': `Below-grade stump grinding & removal in ${city.cityName}, CA (${zipSample}). Narrow-gate access & root chasing. Free quote: ${city.phone}.`,
-  };
-
-  return {
-    title,
-    description: descByService[service.key],
-    h1: `${service.name} in ${city.cityName}, CA | Top Tree Trimming`,
-  };
-}

@@ -16,7 +16,7 @@ description: "Discover the ideal seasonal windows to prune deciduous shade trees
 </ul>
 
 <h2>2. Late Summer to Early Autumn: Pre-Santa Ana Wind Preparation</h2>
-<p>From September into early October—before 50-to-70-mph Santa Ana gusts funnel into <a href="/tree-service-in-sylmar/tree-pruning-in-sylmar/">Sylmar</a>, <a href="/tree-service-in-granada-hills/tree-pruning-in-granada-hills/">Granada Hills</a>, <a href="/tree-service-in-porter-ranch/tree-pruning-in-porter-ranch/">Porter Ranch</a>, and <a href="/tree-service-in-northridge/tree-pruning-in-northridge/">Northridge</a>—evergreen conifers, eucalyptus, peppers, and broadleaf evergreens benefit from deadwood removal and selective wind-sail thinning.</p>
+<p>From September into early October—before 50-to-70-mph Santa Ana gusts funnel into <a href="/tree-trimming/">Sylmar</a>, <a href="/tree-trimming/">Granada Hills</a>, <a href="/tree-trimming/">Porter Ranch</a>, and <a href="/tree-trimming/">Northridge</a>—evergreen conifers, eucalyptus, peppers, and broadleaf evergreens benefit from deadwood removal and selective wind-sail thinning.</p>
 
 <h2>3. Special Timing Rules for Native California Oaks &amp; Spring Bloomers</h2>
 <ul>

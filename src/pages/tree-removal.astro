@@ -1,0 +1,6 @@
+---
+import ServicePillarLayout from '../layouts/ServicePillarLayout.astro';
+import { getPillar } from '../data/pillars';
+const pillar = getPillar('tree-removal')!;
+---
+<ServicePillarLayout pillar={pillar} />

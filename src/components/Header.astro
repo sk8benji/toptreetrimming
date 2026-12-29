@@ -1,6 +1,6 @@
 ---
 import { BUSINESS_CONFIG, formatPhoneToTel } from '../data/business';
-import { CORE_SERVICES } from '../data/services';
+import { PILLARS } from '../data/pillars';
 import { CITIES_LIST } from '../data/cities';
 
 interface Props {
@@ -40,27 +40,19 @@ const isAreaActive = currentPath.startsWith('/tree-service-in-');
       <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Home</a>
 
       <div class="nav-dropdown-wrap">
-        <a href="/#services" class="nav-link">
+        <a href="/services/" class="nav-link">
           Tree Services
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
         <div class="nav-dropdown-panel">
-          {CORE_SERVICES.map((s) => (
-            <a href={`/#${s.key}`} class="dropdown-item">
+          {PILLARS.map((s) => (
+            <a href={`/${s.slug}/`} class="dropdown-item">
               <span>{s.name}</span>
               <span class="dropdown-arrow">&rarr;</span>
             </a>
           ))}
-          <a href="/#palm-emergency" class="dropdown-item">
-            <span>Palm Tree Skinning &amp; Cleaning</span>
-            <span class="dropdown-arrow">&rarr;</span>
-          </a>
-          <a href="/#palm-emergency" class="dropdown-item">
-            <span>24/7 Emergency Tree Service</span>
-            <span class="dropdown-arrow">&rarr;</span>
-          </a>
         </div>
       </div>
 
@@ -112,7 +104,7 @@ const isAreaActive = currentPath.startsWith('/tree-service-in-');
   <div id="mobile-menu-drawer" class="mobile-drawer">
     <div class="mobile-drawer-content container">
       <a href="/" class="mobile-nav-link">Home</a>
-      <a href="/#services" class="mobile-nav-link">Tree Services</a>
+      <a href="/services/" class="mobile-nav-link">Tree Services</a>
       <a href="/#service-area" class="mobile-nav-link">Service Areas (12 Cities)</a>
       <a href="/tree-service-in-canoga-park/" class="mobile-nav-link">Canoga Park (Main Yard)</a>
       <a href="/tree-service-in-sherman-oaks/" class="mobile-nav-link">Sherman Oaks</a>

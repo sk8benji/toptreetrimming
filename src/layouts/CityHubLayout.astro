@@ -197,12 +197,10 @@ schemaNodes.push(
       <div class="services-grid-4">
         {CORE_SERVICES.map((service) => {
           const localCtx = city.serviceLocalContext[service.key];
-          const subpageHref = city.hasServiceSubpages
-            ? `/${city.hubSlug}/${service.urlPrefix}-in-${city.key}/`
-            : '#estimate';
-          const btnLabel = city.hasServiceSubpages
-            ? `${service.shortName} in ${city.cityName} →`
-            : `Request ${service.shortName} Quote`;
+          const pillarSlug = service.key === 'tree-pruning' ? 'tree-trimming'
+            : service.key === 'stump-grinding-and-removal' ? 'stump-grinding' : service.key;
+          const subpageHref = `/${pillarSlug}/`;
+          const btnLabel = `${service.shortName} Services →`;
 
           return (
             <article class="service-card-item">
@@ -245,8 +243,8 @@ schemaNodes.push(
           <div class="info-highlight-box">
             <h3>{extra.name} in {city.cityName}</h3>
             <p style="font-size: 0.92rem; color: #475569; margin-bottom: 0.75rem;">{extra.shortDescription}</p>
-            <a href={telHref} style="color: var(--color-primary); font-weight: 700; font-size: 0.9rem;">
-              Schedule in {city.cityName}: {city.phone} &rarr;
+            <a href={extra.name.startsWith('Palm') ? '/palm-tree-trimming/' : telHref} style="color: var(--color-primary); font-weight: 700; font-size: 0.9rem;">
+              {extra.name.startsWith('Palm') ? 'Palm Tree Trimming Services' : `Schedule in ${city.cityName}: ${city.phone}`} &rarr;
             </a>
           </div>
         ))}

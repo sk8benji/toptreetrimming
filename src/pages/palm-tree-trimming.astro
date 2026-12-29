@@ -1,0 +1,6 @@
+---
+import ServicePillarLayout from '../layouts/ServicePillarLayout.astro';
+import { getPillar } from '../data/pillars';
+const pillar = getPillar('palm-tree-trimming')!;
+---
+<ServicePillarLayout pillar={pillar} />

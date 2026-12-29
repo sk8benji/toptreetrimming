@@ -15,14 +15,14 @@ description: "Learn the technical difference between structural tree pruning and
   <li><strong>Crossing-Limb Relief:</strong> Removing rubbing branches that wear away protective bark and invite wood-decay fungi.</li>
   <li><strong>Crown Restoration:</strong> Rebuilding stable branch structure over multiple cycles on trees damaged by storms or improper past topping.</li>
 </ul>
-<p>Learn more about the underlying biology in <a href="/local/what-is-pruning-a-tree/">What Is Pruning a Tree?</a> and how we apply these methods on local projects such as <a href="/tree-service-in-woodland-hills/tree-pruning-in-woodland-hills/">Tree Pruning in Woodland Hills</a>.</p>
+<p>Learn more about the underlying biology in <a href="/local/what-is-pruning-a-tree/">What Is Pruning a Tree?</a> and how we apply these methods on local projects such as <a href="/tree-trimming/">Tree Pruning in Woodland Hills</a>.</p>
 
 <h2>What Is Tree Trimming? (Clearance, Shape &amp; Wind Reduction)</h2>
 <p>Tree trimming focuses on exterior canopy management, property clearance, and aesthetic balance on healthy trees, hedges, and palms:</p>
 <ul>
   <li><strong>Roof &amp; Structure Clearance:</strong> Pulling overextended lateral shoots back from shingles, clay tiles, chimneys, and fascia boards.</li>
   <li><strong>Crown Raising:</strong> Lifting low-hanging limbs over sidewalks, driveways, parking lots, and street sightlines.</li>
-  <li><strong>Wind-Sail Thinning:</strong> Selectively opening dense outer foliage on fast-growing elms, ficus, pines, and eucalyptus in windy corridors like <a href="/tree-service-in-porter-ranch/tree-trimming-in-porter-ranch/">Porter Ranch</a> and <a href="/tree-service-in-granada-hills/tree-trimming-in-granada-hills/">Granada Hills</a>.</li>
+  <li><strong>Wind-Sail Thinning:</strong> Selectively opening dense outer foliage on fast-growing elms, ficus, pines, and eucalyptus in windy corridors like <a href="/tree-trimming/">Porter Ranch</a> and <a href="/tree-trimming/">Granada Hills</a>.</li>
   <li><strong>Hedge &amp; Ornamental Shaping:</strong> Maintaining clean geometry on tall podocarpus, ficus, and cypress privacy screens.</li>
 </ul>
 

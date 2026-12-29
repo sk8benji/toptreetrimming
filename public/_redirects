@@ -4,13 +4,44 @@
 /page-sitemap.xml /sitemap-index.xml 301
 /local-sitemap.xml /sitemap-index.xml 301
 
-# Canonical non-www HTTPS normalization (confirm final DNS rule before cutover)
-http://toptreetrimming.com/* https://toptreetrimming.com/:splat 301!
-http://www.toptreetrimming.com/* https://toptreetrimming.com/:splat 301!
-https://www.toptreetrimming.com/* https://toptreetrimming.com/:splat 301!
+# NOTE: http->https and www->non-www are handled in Cloudflare zone settings (Always Use HTTPS + redirect rule), not _redirects: Workers rejects absolute URLs here.
 
 # Common legacy variants -> 1:1 canonical slugs
 /about-us /about/ 301
 /about-us/ /about/ 301
 /contact-us /contact/ 301
 /contact-us/ /contact/ 301
+
+# 32 city+service pages removed 2026-12-29 -> service pillars (301)
+/tree-service-in-northridge/tree-trimming-in-northridge/ /tree-trimming/ 301
+/tree-service-in-northridge/tree-pruning-in-northridge/ /tree-trimming/ 301
+/tree-service-in-northridge/tree-removal-in-northridge/ /tree-removal/ 301
+/tree-service-in-northridge/stump-grinding-and-removal-in-northridge/ /stump-grinding/ 301
+/tree-service-in-north-hills/tree-trimming-in-north-hills/ /tree-trimming/ 301
+/tree-service-in-north-hills/tree-pruning-in-north-hills/ /tree-trimming/ 301
+/tree-service-in-north-hills/tree-removal-in-north-hills/ /tree-removal/ 301
+/tree-service-in-north-hills/stump-grinding-and-removal-in-north-hills/ /stump-grinding/ 301
+/tree-service-in-sylmar/tree-trimming-in-sylmar/ /tree-trimming/ 301
+/tree-service-in-sylmar/tree-pruning-in-sylmar/ /tree-trimming/ 301
+/tree-service-in-sylmar/tree-removal-in-sylmar/ /tree-removal/ 301
+/tree-service-in-sylmar/stump-grinding-and-removal-in-sylmar/ /stump-grinding/ 301
+/tree-service-in-sherman-oaks/tree-trimming-in-sherman-oaks/ /tree-trimming/ 301
+/tree-service-in-sherman-oaks/tree-pruning-in-sherman-oaks/ /tree-trimming/ 301
+/tree-service-in-sherman-oaks/tree-removal-in-sherman-oaks/ /tree-removal/ 301
+/tree-service-in-sherman-oaks/stump-grinding-and-removal-in-sherman-oaks/ /stump-grinding/ 301
+/tree-service-in-woodland-hills/tree-trimming-in-woodland-hills/ /tree-trimming/ 301
+/tree-service-in-woodland-hills/tree-pruning-in-woodland-hills/ /tree-trimming/ 301
+/tree-service-in-woodland-hills/tree-removal-in-woodland-hills/ /tree-removal/ 301
+/tree-service-in-woodland-hills/stump-grinding-and-removal-in-woodland-hills/ /stump-grinding/ 301
+/tree-service-in-burbank/tree-trimming-in-burbank/ /tree-trimming/ 301
+/tree-service-in-burbank/tree-pruning-in-burbank/ /tree-trimming/ 301
+/tree-service-in-burbank/tree-removal-in-burbank/ /tree-removal/ 301
+/tree-service-in-burbank/stump-grinding-and-removal-in-burbank/ /stump-grinding/ 301
+/tree-service-in-granada-hills/tree-trimming-in-granada-hills/ /tree-trimming/ 301
+/tree-service-in-granada-hills/tree-pruning-in-granada-hills/ /tree-trimming/ 301
+/tree-service-in-granada-hills/tree-removal-in-granada-hills/ /tree-removal/ 301
+/tree-service-in-granada-hills/stump-grinding-and-removal-in-granada-hills/ /stump-grinding/ 301
+/tree-service-in-porter-ranch/tree-trimming-in-porter-ranch/ /tree-trimming/ 301
+/tree-service-in-porter-ranch/tree-pruning-in-porter-ranch/ /tree-trimming/ 301
+/tree-service-in-porter-ranch/tree-removal-in-porter-ranch/ /tree-removal/ 301
+/tree-service-in-porter-ranch/stump-grinding-and-removal-in-porter-ranch/ /stump-grinding/ 301

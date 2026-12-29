@@ -21,7 +21,7 @@ description: "Understand what drives professional tree removal scope in Los Ange
 </ul>
 
 <h2>3. Backyard Access and Carry Distance</h2>
-<p>When a forestry chipper truck can park directly beside a front-yard tree, brush processing moves quickly. When a tree sits at the back of a fenced hillside lot in <a href="/tree-service-in-sherman-oaks/tree-removal-in-sherman-oaks/">Sherman Oaks</a> or behind a narrow 8-foot ribbon driveway in <a href="/tree-service-in-burbank/tree-removal-in-burbank/">Burbank</a>, ground technicians must section logs smaller and transport every limb carefully to the street.</p>
+<p>When a forestry chipper truck can park directly beside a front-yard tree, brush processing moves quickly. When a tree sits at the back of a fenced hillside lot in <a href="/tree-removal/">Sherman Oaks</a> or behind a narrow 8-foot ribbon driveway in <a href="/tree-removal/">Burbank</a>, ground technicians must section logs smaller and transport every limb carefully to the street.</p>
 
 <h2>4. What Should Be Included in a Complete Tree Removal Scope</h2>
 <table>
@@ -42,7 +42,7 @@ description: "Understand what drives professional tree removal scope in Los Ange
     </tr>
     <tr>
       <td><strong>Flush Ground-Level Stump Cut</strong></td>
-      <td>Standard cut close to grade (below-grade <a href="/tree-service-in-northridge/stump-grinding-and-removal-in-northridge/">stump grinding</a> is quoted clearly as an option)</td>
+      <td>Standard cut close to grade (below-grade <a href="/stump-grinding/">stump grinding</a> is quoted clearly as an option)</td>
     </tr>
     <tr>
       <td><strong>Municipal Protected-Tree Verification</strong></td>

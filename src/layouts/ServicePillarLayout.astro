@@ -1,0 +1,77 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { BUSINESS_CONFIG } from '../data/business';
+import { CITIES_LIST } from '../data/cities';
+import { PILLARS, type Pillar } from '../data/pillars';
+interface Props { pillar: Pillar }
+const { pillar } = Astro.props;
+const url = `${BUSINESS_CONFIG.siteUrl}/${pillar.slug}/`;
+const schemaGraph = [
+  { '@type': 'Service', '@id': `${url}#service`, name: `${pillar.name} in Los Angeles, CA`, serviceType: pillar.name,
+    url, provider: { '@id': BUSINESS_CONFIG.canonicalId },
+    areaServed: [{ '@type': 'AdministrativeArea', name: 'Los Angeles County, California' },
+      ...CITIES_LIST.map((c) => ({ '@type': 'City', name: `${c.cityName}, California` }))] },
+  { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${BUSINESS_CONFIG.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: `${BUSINESS_CONFIG.siteUrl}/services/` },
+    { '@type': 'ListItem', position: 3, name: pillar.name, item: url } ] },
+  { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: pillar.faqs.map(([q, a]) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const others = PILLARS.filter((p) => p.slug !== pillar.slug);
+---
+<BaseLayout title={pillar.title} description={pillar.meta} canonicalPath={`/${pillar.slug}/`} ogImage={pillar.img} schemaGraph={schemaGraph}>
+  <section class="hero-section">
+    <div class="hero-bg-media"><img src={pillar.img} alt={pillar.alt} width="1600" height="900" class="hero-bg-img" loading="eager" /><div class="hero-overlay"></div></div>
+    <div class="container hero-content-grid">
+      <div>
+        <span class="hero-badge-pill">{pillar.badge}</span>
+        <h1 class="hero-main-title">{pillar.name} in Los Angeles, CA</h1>
+        <p class="hero-sub-text">{pillar.intro}</p>
+        <div class="hero-cta-row">
+          <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`} class="btn-accent-lime">Call {BUSINESS_CONFIG.phone}</a>
+          <a href="#estimate" class="btn-secondary-white">Free On-Site Estimate</a>
+        </div>
+      </div>
+      <div id="estimate"><EstimateForm defaultService={pillar.name} /></div>
+    </div>
+  </section>
+  <nav class="breadcrumbs-bar" aria-label="Breadcrumb"><div class="container">
+    <ol class="breadcrumbs-list">
+      <li><a href="/">Home</a></li><li class="breadcrumbs-sep">/</li>
+      <li><a href="/services/">Services</a></li><li class="breadcrumbs-sep">/</li>
+      <li class="breadcrumbs-current" aria-current="page">{pillar.name}</li>
+    </ol></div>
+  </nav>
+  <section class="section"><div class="container prose-grid"><div class="prose-col">
+    {pillar.sections.map(([h, body]) => (<><h2>{h}</h2><p>{body}</p></>))}
+    <h2>{pillar.name} Across Our Service Area</h2>
+    <p>Based at {BUSINESS_CONFIG.fullAddress}, we serve twelve communities across the San Fernando Valley and Los Angeles County. Pick your city for local details, or call <a href={`tel:+1${BUSINESS_CONFIG.phoneTel}`}>{BUSINESS_CONFIG.phone}</a> for a free written estimate.</p>
+    <div class="cities-chips-grid">
+      {CITIES_LIST.map((c) => (<a href={`/${c.hubSlug}/`} class="city-chip"><span class="city-chip-dot"></span>{c.cityName}</a>))}
+    </div>
+    {pillar.guides.length > 0 && (<>
+      <h2>Related Tree Care Guides</h2>
+      <ul>{pillar.guides.map(([href, label]) => (<li><a href={href}>{label}</a></li>))}</ul>
+    </>)}
+  </div></div></section>
+  <section class="section-slate"><div class="container">
+    <div class="section-header-center"><span class="section-tag">Questions</span>
+      <h2 class="section-main-title">{pillar.name} FAQs</h2><div class="section-divider"></div></div>
+    <FaqAccordion faqs={pillar.faqs.map(([q, a]) => ({ q, a }))} />
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section-header-center"><span class="section-tag">More Services</span>
+      <h2 class="section-main-title">Other Tree Services</h2><div class="section-divider"></div></div>
+    <div class="services-grid-4">
+      {others.map((p) => (
+        <article class="service-card-item">
+          <div class="service-card-img-wrapper"><img src={p.img} alt={p.alt} width="480" height="360" class="service-card-img" loading="lazy" /><span class="service-card-badge">{p.badge}</span></div>
+          <div class="service-card-body"><h3 class="service-card-title">{p.name}</h3><p class="service-card-text">{p.meta}</p>
+          <a href={`/${p.slug}/`} class="service-card-btn">{p.name} &rarr;</a></div>
+        </article>))}
+    </div>
+  </div></section>
+</BaseLayout>
