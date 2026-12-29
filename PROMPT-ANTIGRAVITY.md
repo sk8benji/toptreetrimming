@@ -35,26 +35,43 @@ mobile-first, rápido, sin inventar datos, precios, reseñas ni credenciales.
 - Baldwin Park: (626) 507-9658, sin dirección verificada, no inventar
 - San Dimas: (909) 551-2875 (número Voice Wizard, confirmar antes de publicar)
 
-## URLs: mantener slugs 1:1 (53 URLs, ver analisis/inventario-urls.csv)
-- `/`, `/about/`, `/contact/`, `/privacy-policy/`
-- 12 city hubs: `/tree-service-in-{northridge,north-hills,sylmar,sherman-oaks,woodland-hills,burbank,granada-hills,porter-ranch,pasadena,san-dimas,baldwin-park,canoga-park}/`
-- 32 city+service: `/tree-service-in-{ciudad}/{tree-trimming,tree-pruning,tree-removal,stump-grinding-and-removal}-in-{ciudad}/`
-  solo para las 8 ciudades que hoy las tienen (northridge, north-hills, sylmar,
-  sherman-oaks, woodland-hills, burbank, granada-hills, porter-ranch).
-  NO crear las combinaciones que no existen sin keyword research + OK de Abraham.
+## URLs: estructura nueva aprobada por Abraham 2026-12-29 (ver analisis/inventario-urls.csv)
+De las 53 URLs actuales se quedan 21, se eliminan 32 con 301 y se crean 7 nuevas
+(28 URLs finales; emergency solo si el 24h es real).
+- Se quedan: `/`, `/about/`, `/contact/`, `/privacy-policy/`
+- Se quedan las 12 city hubs: `/tree-service-in-{northridge,north-hills,sylmar,sherman-oaks,woodland-hills,burbank,granada-hills,porter-ranch,pasadena,san-dimas,baldwin-park,canoga-park}/`
+  Cada city hub enlaza a los pilares de servicio (anchor descriptivo) y a
+  ciudades vecinas. NO hay subpáginas ciudad+servicio.
+- ELIMINADAS con 301 las 32 subpáginas ciudad+servicio (decisión Abraham
+  2026-12-29 12:40 PST): tree-trimming-in-{ciudad} -> /tree-trimming/,
+  tree-pruning-in-{ciudad} -> /tree-trimming/, tree-removal-in-{ciudad} ->
+  /tree-removal/, stump-grinding-and-removal-in-{ciudad} -> /stump-grinding/.
+  Tabla completa de 32 redirects al final de este prompt; van en
+  public/_redirects tal cual. NO recrear esas URLs ni enlazarlas internamente.
 - `/local/` + 4 artículos existentes (colección de contenido, ver abajo).
-- Nuevas permitidas solo si Abraham aprueba: `/services/`, `/service-area/`,
-  `/terms-of-service/` (noindex), `/thank-you/` (noindex).
+- Pilares nuevos aprobados (keyword research 2026-12-29, ver
+  keywords-servicios-2026-12-29.md): hub `/services/` y pilares
+  `/tree-trimming/` (720/mes LA; pruning, crown thinning, topping, topiary
+  dentro), `/tree-removal/` (480; dead/fallen/storm damage dentro),
+  `/stump-grinding/` (590; stump removal dentro), `/palm-tree-trimming/`
+  (110; palm removal dentro), `/landscape-maintenance/` (140; hedge trimming
+  y topiary dentro), `/emergency-tree-removal/` (70; SOLO si el servicio 24h
+  es real, confirmar con Abraham antes de crearla).
+- Opcionales: `/terms-of-service/` (noindex), `/thank-you/` (noindex).
 
 ## Estructura Astro propuesta
 - Astro 5, salida estática, deploy Cloudflare Workers/Pages como Royal.
 - `src/data/cities.ts`: datos por ciudad (nombre, slug, NAP, ZIPs reales,
   barrios, rutas, factores locales, nearby) — una sola fuente, sin inventar ZIPs.
-- `src/data/services.ts`: 4 pilares (trimming, pruning, removal, stump).
+- `src/data/services.ts`: pilares finales (tree-trimming, tree-removal,
+  stump-grinding, palm-tree-trimming, landscape-maintenance y
+  emergency-tree-removal si 24h real) + hub /services/.
 - Layouts: Base (schema LocalBusiness @graph, OG, canonical), CityHub,
-  CityService, Service, Article. Breadcrumbs visibles + BreadcrumbList.
-- Hubs: home = entidad + servicios + ciudades; city hub enlaza a sus 4
-  servicios y ciudades vecinas; city+service enlaza arriba al hub y al pilar.
+  Service, Article. Breadcrumbs visibles + BreadcrumbList. Sin layout
+  CityService: esas 32 páginas se eliminan con 301.
+- Hubs: home = entidad + servicios + ciudades; /services/ enlaza a todos los
+  pilares; cada pilar enlaza a las city hubs y a sus artículos /local/;
+  cada city hub enlaza a los pilares y a ciudades vecinas.
   Máximo 2-3 clics desde home. Header comercial (Services, Service Area,
   Free Estimate + teléfono); About/Guides en footer.
 - Titles ≤60 caracteres únicos, metas 145-155 únicas, un H1 por página.
@@ -90,10 +107,12 @@ mobile-first, rápido, sin inventar datos, precios, reseñas ni credenciales.
 - `public/_headers`: HSTS, X-Frame-Options SAMEORIGIN, nosniff,
   Referrer-Policy, Permissions-Policy (sin CSP que rompa GTM/pixel/Maps).
 - `public/_redirects`: `/sitemap.xml /sitemap-index.xml 301`, http→https y
-  www según DNS final, cualquier slug viejo que cambie con 301 1:1.
+  www según DNS final, más las 32 líneas de redirects ciudad+servicio de la
+  tabla final de este prompt, tal cual.
 - `public/llms.txt`: servicios, área, teléfono, guías.
 - `robots.txt` apuntando a sitemap-index.xml, Disallow /api/.
-- Sitemap con las 53 URLs, sin noindex.
+- Sitemap con las 28 URLs finales (27 sin emergency), sin noindex y sin
+  ninguna de las 32 eliminadas.
 
 ## Fotos
 - Nunca URLs gps-cs-s (403). lh3 grass-cs también mueren: descargar y
@@ -110,9 +129,85 @@ mobile-first, rápido, sin inventar datos, precios, reseñas ni credenciales.
 ## Checklist de corte (NO ejecutar sin orden de Abraham)
 1. Repo GitHub listo + deploy key de Rumi agregada (write).
 2. Cloudflare: proyecto conectado al repo, build `npm run build`, vars puestas.
-3. Verificar preview: 53/53 URLs 200, sitemap, form end-to-end, schema válido.
+3. Verificar preview: 28/28 URLs finales 200, 32/32 redirects 301 al pilar
+   correcto, sitemap sin eliminadas, form end-to-end, schema válido.
 4. DNS: apuntar dominio a Cloudflare, Always Use HTTPS, www definido,
    MX/SPF/DKIM del correo preservados (revisar zona actual antes de mover).
 5. GeoStack website 27: cambiar publish_mode a astro_github, repo
    sk8benji/toptreetrimming, branch main, content_path src/content/local.
 6. GSC: enviar sitemap.xml, vigilar indexación y 404 la primera semana.
+
+
+## Tabla de 32 redirects 301 (public/_redirects, tal cual)
+
+| URL eliminada | Destino | Código |
+|---|---|---|
+| `/tree-service-in-northridge/tree-trimming-in-northridge/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-northridge/tree-pruning-in-northridge/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-northridge/tree-removal-in-northridge/` | `/tree-removal/` | 301 |
+| `/tree-service-in-northridge/stump-grinding-and-removal-in-northridge/` | `/stump-grinding/` | 301 |
+| `/tree-service-in-north-hills/tree-trimming-in-north-hills/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-north-hills/tree-pruning-in-north-hills/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-north-hills/tree-removal-in-north-hills/` | `/tree-removal/` | 301 |
+| `/tree-service-in-north-hills/stump-grinding-and-removal-in-north-hills/` | `/stump-grinding/` | 301 |
+| `/tree-service-in-sylmar/tree-trimming-in-sylmar/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-sylmar/tree-pruning-in-sylmar/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-sylmar/tree-removal-in-sylmar/` | `/tree-removal/` | 301 |
+| `/tree-service-in-sylmar/stump-grinding-and-removal-in-sylmar/` | `/stump-grinding/` | 301 |
+| `/tree-service-in-sherman-oaks/tree-trimming-in-sherman-oaks/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-sherman-oaks/tree-pruning-in-sherman-oaks/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-sherman-oaks/tree-removal-in-sherman-oaks/` | `/tree-removal/` | 301 |
+| `/tree-service-in-sherman-oaks/stump-grinding-and-removal-in-sherman-oaks/` | `/stump-grinding/` | 301 |
+| `/tree-service-in-woodland-hills/tree-trimming-in-woodland-hills/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-woodland-hills/tree-pruning-in-woodland-hills/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-woodland-hills/tree-removal-in-woodland-hills/` | `/tree-removal/` | 301 |
+| `/tree-service-in-woodland-hills/stump-grinding-and-removal-in-woodland-hills/` | `/stump-grinding/` | 301 |
+| `/tree-service-in-burbank/tree-trimming-in-burbank/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-burbank/tree-pruning-in-burbank/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-burbank/tree-removal-in-burbank/` | `/tree-removal/` | 301 |
+| `/tree-service-in-burbank/stump-grinding-and-removal-in-burbank/` | `/stump-grinding/` | 301 |
+| `/tree-service-in-granada-hills/tree-trimming-in-granada-hills/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-granada-hills/tree-pruning-in-granada-hills/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-granada-hills/tree-removal-in-granada-hills/` | `/tree-removal/` | 301 |
+| `/tree-service-in-granada-hills/stump-grinding-and-removal-in-granada-hills/` | `/stump-grinding/` | 301 |
+| `/tree-service-in-porter-ranch/tree-trimming-in-porter-ranch/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-porter-ranch/tree-pruning-in-porter-ranch/` | `/tree-trimming/` | 301 |
+| `/tree-service-in-porter-ranch/tree-removal-in-porter-ranch/` | `/tree-removal/` | 301 |
+| `/tree-service-in-porter-ranch/stump-grinding-and-removal-in-porter-ranch/` | `/stump-grinding/` | 301 |
+
+Bloque listo para pegar en `public/_redirects`:
+
+```
+/tree-service-in-northridge/tree-trimming-in-northridge/ /tree-trimming/ 301
+/tree-service-in-northridge/tree-pruning-in-northridge/ /tree-trimming/ 301
+/tree-service-in-northridge/tree-removal-in-northridge/ /tree-removal/ 301
+/tree-service-in-northridge/stump-grinding-and-removal-in-northridge/ /stump-grinding/ 301
+/tree-service-in-north-hills/tree-trimming-in-north-hills/ /tree-trimming/ 301
+/tree-service-in-north-hills/tree-pruning-in-north-hills/ /tree-trimming/ 301
+/tree-service-in-north-hills/tree-removal-in-north-hills/ /tree-removal/ 301
+/tree-service-in-north-hills/stump-grinding-and-removal-in-north-hills/ /stump-grinding/ 301
+/tree-service-in-sylmar/tree-trimming-in-sylmar/ /tree-trimming/ 301
+/tree-service-in-sylmar/tree-pruning-in-sylmar/ /tree-trimming/ 301
+/tree-service-in-sylmar/tree-removal-in-sylmar/ /tree-removal/ 301
+/tree-service-in-sylmar/stump-grinding-and-removal-in-sylmar/ /stump-grinding/ 301
+/tree-service-in-sherman-oaks/tree-trimming-in-sherman-oaks/ /tree-trimming/ 301
+/tree-service-in-sherman-oaks/tree-pruning-in-sherman-oaks/ /tree-trimming/ 301
+/tree-service-in-sherman-oaks/tree-removal-in-sherman-oaks/ /tree-removal/ 301
+/tree-service-in-sherman-oaks/stump-grinding-and-removal-in-sherman-oaks/ /stump-grinding/ 301
+/tree-service-in-woodland-hills/tree-trimming-in-woodland-hills/ /tree-trimming/ 301
+/tree-service-in-woodland-hills/tree-pruning-in-woodland-hills/ /tree-trimming/ 301
+/tree-service-in-woodland-hills/tree-removal-in-woodland-hills/ /tree-removal/ 301
+/tree-service-in-woodland-hills/stump-grinding-and-removal-in-woodland-hills/ /stump-grinding/ 301
+/tree-service-in-burbank/tree-trimming-in-burbank/ /tree-trimming/ 301
+/tree-service-in-burbank/tree-pruning-in-burbank/ /tree-trimming/ 301
+/tree-service-in-burbank/tree-removal-in-burbank/ /tree-removal/ 301
+/tree-service-in-burbank/stump-grinding-and-removal-in-burbank/ /stump-grinding/ 301
+/tree-service-in-granada-hills/tree-trimming-in-granada-hills/ /tree-trimming/ 301
+/tree-service-in-granada-hills/tree-pruning-in-granada-hills/ /tree-trimming/ 301
+/tree-service-in-granada-hills/tree-removal-in-granada-hills/ /tree-removal/ 301
+/tree-service-in-granada-hills/stump-grinding-and-removal-in-granada-hills/ /stump-grinding/ 301
+/tree-service-in-porter-ranch/tree-trimming-in-porter-ranch/ /tree-trimming/ 301
+/tree-service-in-porter-ranch/tree-pruning-in-porter-ranch/ /tree-trimming/ 301
+/tree-service-in-porter-ranch/tree-removal-in-porter-ranch/ /tree-removal/ 301
+/tree-service-in-porter-ranch/stump-grinding-and-removal-in-porter-ranch/ /stump-grinding/ 301
+```
