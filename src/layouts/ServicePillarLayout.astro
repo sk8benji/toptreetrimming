@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import EstimateForm from '../components/EstimateForm.astro';
+import CallCta from '../components/CallCta.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import { BUSINESS_CONFIG } from '../data/business';
 import { CITIES_LIST } from '../data/cities';
@@ -35,7 +35,7 @@ const others = PILLARS.filter((p) => p.slug !== pillar.slug);
           <a href="#estimate" class="btn-secondary-white">Free On-Site Estimate</a>
         </div>
       </div>
-      <div id="estimate"><EstimateForm defaultService={pillar.name} /></div>
+      <div><CallCta defaultService={pillar.name} /></div>
     </div>
   </section>
   <nav class="breadcrumbs-bar" aria-label="Breadcrumb"><div class="container">

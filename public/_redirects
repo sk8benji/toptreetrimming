@@ -49,3 +49,7 @@
 # Canoga Park city hub removed 2026-12-29 (cannibalizes home/NAP) -> home (301)
 /tree-service-in-canoga-park / 301
 /tree-service-in-canoga-park/ / 301
+
+# Estimate form removed 2026-12-29 (spam) -> home
+/thank-you / 301
+/thank-you/ / 301

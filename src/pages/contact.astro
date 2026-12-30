@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EstimateForm from '../components/EstimateForm.astro';
+import CallCta from '../components/CallCta.astro';
 import MapFacade from '../components/MapFacade.astro';
 import { BUSINESS_CONFIG } from '../data/business';
 import { CITIES_LIST } from '../data/cities';
@@ -105,9 +105,9 @@ const contactSchemaGraph: Record<string, unknown>[] = [
       </div>
 
       <div>
-        <EstimateForm
+        <CallCta
           title="Request Your Free On-Site Quote"
-          subtitle="Tell us your city/ZIP and tree service needed for a prompt callback"
+          subtitle="Call us with your city/ZIP and the tree service you need"
         />
       </div>
     </div>

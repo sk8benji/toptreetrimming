@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import EstimateForm from '../components/EstimateForm.astro';
+import CallCta from '../components/CallCta.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import MapFacade from '../components/MapFacade.astro';
 import { BUSINESS_CONFIG, formatPhoneToE164, formatPhoneToTel } from '../data/business';
@@ -133,7 +133,7 @@ schemaNodes.push(
   locationLabel={footerLocationLabel}
   schemaGraph={schemaNodes}
 >
-  <!-- 1. Hero Section with Integrated Estimate Form -->
+  <!-- 1. Hero Section with Call CTA -->
   <section class="hero-section" id="estimate">
     <div class="hero-bg-media">
       <img
@@ -174,7 +174,7 @@ schemaNodes.push(
       </div>
 
       <div>
-        <EstimateForm
+        <CallCta
           title={`Free Estimate in ${city.cityName}`}
           subtitle={`Serving ZIP codes ${city.zipCodes.join(', ')}`}
           defaultCity={city.cityName}
@@ -334,7 +334,7 @@ schemaNodes.push(
           <div class="step-number-circle">1</div>
           <h3 class="step-title">Call or Request Online</h3>
           <p class="step-text">
-            Reach us at {displayPhone} or submit your {city.cityName} ZIP code and tree concern through our estimate form.
+            Call us at {displayPhone} with your {city.cityName} ZIP code and tree concern to schedule your free estimate.
           </p>
         </div>
         <div class="step-card-item">

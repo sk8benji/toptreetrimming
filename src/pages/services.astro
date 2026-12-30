@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EstimateForm from '../components/EstimateForm.astro';
+import CallCta from '../components/CallCta.astro';
 import { BUSINESS_CONFIG } from '../data/business';
 import { CITIES_LIST } from '../data/cities';
 import { PILLARS } from '../data/pillars';
@@ -29,7 +29,7 @@ const schemaGraph = [
           <a href="#estimate" class="btn-secondary-white">Free On-Site Estimate</a>
         </div>
       </div>
-      <div id="estimate"><EstimateForm /></div>
+      <div><CallCta /></div>
     </div>
   </section>
   <nav class="breadcrumbs-bar" aria-label="Breadcrumb"><div class="container">

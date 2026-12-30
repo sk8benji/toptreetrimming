@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EstimateForm from '../../components/EstimateForm.astro';
+import CallCta from '../../components/CallCta.astro';
 import { BUSINESS_CONFIG } from '../../data/business';
 
 const allArticles = (await getCollection('local')).sort(
@@ -148,7 +148,7 @@ const guidesSchema: Record<string, unknown>[] = [
 
   <section class="section-slate" id="estimate">
     <div class="container" style="max-width: 680px;">
-      <EstimateForm
+      <CallCta
         title="Have Questions About Your Trees?"
         subtitle="Request a free on-site arborist inspection anywhere in the San Fernando Valley or Los Angeles County"
       />

@@ -979,7 +979,7 @@ export const CITIES_LIST: CityData[] = [
     faqs: [
       {
         q: 'How do I schedule a free tree estimate in Baldwin Park 91706?',
-        a: 'Call our local San Gabriel Valley number at (626) 507-9658 or submit our online estimate form with your Baldwin Park street or cross-street. We confirm an on-site inspection window directly with you.',
+        a: 'Call our local San Gabriel Valley number at (626) 507-9658 with your Baldwin Park street or cross-street. We confirm an on-site inspection window directly with you.',
       },
       {
         q: 'Can you trim large backyard avocado and citrus trees without ruining fruit production?',
@@ -1079,7 +1079,7 @@ export const CITIES_LIST: CityData[] = [
       },
       {
         q: 'How do I book an arborist inspection in San Dimas 91773?',
-        a: 'Call (818) 390-9264 or fill out our free estimate request form with your San Dimas neighborhood (such as Via Verde, Downtown Bonita Ave, or San Dimas Canyon) to confirm an inspection appointment.',
+        a: 'Call (818) 390-9264 with your San Dimas neighborhood (such as Via Verde, Downtown Bonita Ave, or San Dimas Canyon) to confirm an inspection appointment.',
       },
       {
         q: 'Can you handle sloped Via Verde and San Dimas Canyon lots?',

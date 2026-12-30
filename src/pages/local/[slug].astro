@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EstimateForm from '../../components/EstimateForm.astro';
+import CallCta from '../../components/CallCta.astro';
 import { BUSINESS_CONFIG } from '../../data/business';
 
 export async function getStaticPaths() {
@@ -110,7 +110,7 @@ const articleSchema: Record<string, unknown>[] = [
 
   <section class="section" id="estimate">
     <div class="container" style="max-width: 680px;">
-      <EstimateForm
+      <CallCta
         title="Schedule a Free On-Site Arborist Inspection"
         subtitle="Serving San Fernando Valley & Los Angeles County "
       />
