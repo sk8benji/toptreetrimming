@@ -3,6 +3,11 @@
 name = "toptreetrimming"
 main = "src/worker.ts"
 compatibility_date = "2026-12-01"
+# Preserve dashboard variables/secrets (RESEND_API_KEY) across git deploys.
+keep_vars = true
+
+[vars]
+ESTIMATE_TO_EMAIL = "sk8benji@gmail.com"
 
 [assets]
 directory = "./dist"
